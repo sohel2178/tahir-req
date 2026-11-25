@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { createVehicleElement, setVehicleAcc } from "./createVehicleIcon";
+import { createVehicleElement, setVehicleAcc, setVehicleLabel } from "./createVehicleIcon";
 import { createHtmlMarker } from "./HtmlMarker";
 
 import type { ApiDevice } from "./types";
@@ -41,12 +41,13 @@ export default function StaticVehicleMarker({
   const bearing = Number(device.geo?.bearing ?? 0);
   const accOn = device.geo?.acc === "ON";
   const valid = Number.isFinite(lat) && Number.isFinite(lng);
+  const label = device.registration_number || device.id || "";
 
   /* create / destroy */
   useEffect(() => {
     if (!valid) return;
 
-    const element = createVehicleElement(bearing, accOn, selected);
+    const element = createVehicleElement(bearing, accOn, selected, label);
     elementRef.current = element;
 
     const marker = createHtmlMarker({
@@ -73,10 +74,11 @@ export default function StaticVehicleMarker({
     const el = elementRef.current;
     if (el) {
       setVehicleAcc(el, accOn);
+      if (label) setVehicleLabel(el, label);
       const rot = el.querySelector<HTMLElement>(".sultan-vehicle-rotation");
       if (rot) rot.style.transform = `rotate(${bearing - (map.getHeading() ?? 0)}deg)`;
     }
-  }, [lat, lng, bearing, accOn, valid, map]);
+  }, [lat, lng, bearing, accOn, label, valid, map]);
 
   return null;
 }

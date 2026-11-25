@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLastSeen } from "./vehicleStatus";
 import type { ApiDevice } from "./types";
 import { VEHICLE_TYPE_LABELS } from "./types";
 
@@ -89,37 +90,4 @@ export default function LiveVehicleRow({
       )}
     </button>
   );
-}
-
-/*
- * Short "last seen" text: "Just now", "4 min ago", "3 h ago", "2 d ago".
- */
-function formatLastSeen(value?: string) {
-  if (!value) {
-    return "No signal";
-  }
-
-  const time = new Date(value).getTime();
-
-  if (!Number.isFinite(time)) {
-    return "No signal";
-  }
-
-  const minutes = Math.floor((Date.now() - time) / 60_000);
-
-  if (minutes < 1) {
-    return "Just now";
-  }
-
-  if (minutes < 60) {
-    return `${minutes} min ago`;
-  }
-
-  const hours = Math.floor(minutes / 60);
-
-  if (hours < 24) {
-    return `${hours} h ago`;
-  }
-
-  return `${Math.floor(hours / 24)} d ago`;
 }

@@ -24,6 +24,7 @@ export function createVehicleElement(
   bearing: number,
   accOn: boolean,
   selected = false,
+  label?: string,
 ): HTMLDivElement {
   const container = document.createElement("div");
 
@@ -209,7 +210,25 @@ export function createVehicleElement(
     </div>
   `;
 
+  if (label) {
+    const inner = container.firstElementChild;
+    const tag = document.createElement("span");
+    tag.className = "sultan-vehicle-label";
+    tag.textContent = label; // textContent: plate strings are user data
+    tag.title = label;
+    inner?.appendChild(tag);
+  }
+
   return container;
+}
+
+/** Update the registration label on an existing marker element. */
+export function setVehicleLabel(element: HTMLElement, label: string) {
+  const tag = element.querySelector<HTMLElement>(".sultan-vehicle-label");
+  if (tag && tag.textContent !== label) {
+    tag.textContent = label;
+    tag.title = label;
+  }
 }
 
 /**

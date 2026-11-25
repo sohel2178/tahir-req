@@ -16,7 +16,7 @@ import { isMobileViewport } from "./viewport";
 import { ADDRESS_REFRESH_DISTANCE_M, distanceMeters, type LatLng } from "./geo";
 
 
-const MAX_TRAIL_POINTS = 500;
+const MAX_TRAIL_POINTS = 1500;
 
 /** Trail uses the theme primary colour (navy / light navy in dark). */
 function trailColor() {
