@@ -62,7 +62,7 @@ export default function UnassignDeviceDialog({
           from the device <span className="font-mono">{device.id}</span>?
         </p>
 
-        {error && <p className="text-sm text-red-500 mb-2">{error}</p>}
+        {error && <p className="text-sm text-destructive mb-2">{error}</p>}
 
         <DialogFooter>
           <Button

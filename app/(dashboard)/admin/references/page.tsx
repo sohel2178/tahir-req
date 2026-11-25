@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useVirtualizer } from "@tanstack/react-virtual";
+import { useEffect, useState } from "react";
+import { BookOpen, Plus } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-} from "@/components/ui/table";
+import { PageHeader } from "@/components/common/PageHeader";
+import { Pagination } from "@/components/common/Pagination";
+import { CardField, DataView, type Column } from "@/components/common/DataView";
+import { useClientPagination } from "@/components/common/useClientPagination";
+import { RowActions, UserCell } from "@/components/users/UserBits";
 import { Reference } from "@/types/reference";
 import { ReferenceAPI } from "@/lib/api";
 import { useAuthStore } from "@/store/auth";
-
 import CreateReferenceDialog from "@/components/references/CreateReferenceDialog";
 import EditReferenceDialog from "@/components/references/EditReferenceDialog";
 import DeleteReferenceDialog from "@/components/references/DeleteReferenceDialog";
@@ -22,135 +19,101 @@ import DeleteReferenceDialog from "@/components/references/DeleteReferenceDialog
 export default function ReferencesPage() {
   const { user } = useAuthStore();
   const [refs, setRefs] = useState<Reference[]>([]);
+  const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [selectedRef, setSelectedRef] = useState<Reference | null>(null);
-
-  const parentRef = useRef<HTMLDivElement>(null);
-
-  const rowVirtualizer = useVirtualizer({
-    count: refs.length,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => 56,
-    overscan: 5,
-  });
+  const pager = useClientPagination(refs);
 
   useEffect(() => {
-    fetchRefs();
+    ReferenceAPI.list()
+      .then(setRefs)
+      .catch((err) => console.error("Failed to fetch references", err))
+      .finally(() => setLoading(false));
   }, []);
 
-  const fetchRefs = async () => {
-    try {
-      const data = await ReferenceAPI.list();
-      setRefs(data);
-    } catch (err) {
-      console.error("❌ Failed to fetch references", err);
-    }
-  };
+  const handleCreated = (r: Reference) => setRefs((prev) => [...prev, r]);
+  const handleUpdated = (u: Reference) =>
+    setRefs((prev) => prev.map((r) => (r.id === u.id ? u : r)));
+  const handleDeleted = (id: string) => setRefs((prev) => prev.filter((r) => r.id !== id));
 
-  const handleCreated = (newRef: Reference) => {
-    setRefs((prev) => [...prev, newRef]);
-  };
+  const canEdit = (r: Reference) => user?.role === "admin" || r.createdBy === user?.id;
 
-  const handleUpdated = (updated: Reference) => {
-    setRefs((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
-  };
+  const actions = (r: Reference) =>
+    canEdit(r) ? (
+      <RowActions
+        onEdit={() => {
+          setSelectedRef(r);
+          setEditOpen(true);
+        }}
+        onDelete={() => {
+          setSelectedRef(r);
+          setDeleteOpen(true);
+        }}
+      />
+    ) : null;
 
-  const handleDeleted = (id: string) => {
-    setRefs((prev) => prev.filter((r) => r.id !== id));
-  };
+  const columns: Column<Reference>[] = [
+    {
+      header: "Reference",
+      cell: (r) => <UserCell user={{ name: r.name, email: `@${r.username}` }} />,
+    },
+    { header: "Contact", cell: (r) => r.contact || "—" },
+    {
+      header: "Address",
+      cell: (r) => (
+        <span className="line-clamp-2 max-w-72 text-muted-foreground">{r.address || "—"}</span>
+      ),
+    },
+    { header: "", className: "text-right", cell: actions },
+  ];
 
   return (
-    <div className="flex h-screen w-full flex-col p-6 overflow-hidden">
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-bold">📖 References</h1>
-        {(user?.role === "admin" || user?.role === "manager") && (
-          <Button onClick={() => setOpen(true)}>+ Create Reference</Button>
-        )}
-      </div>
-
-      <div
-        ref={parentRef}
-        className="flex-1 overflow-auto border rounded-lg mb-1"
-      >
-        <Table className="relative w-full border">
-          <TableHeader className="sticky top-0 bg-gray-100 z-10">
-            <TableRow className="grid grid-cols-5 items-center align-middle  text-xl font-bold">
-              <TableHead>Name</TableHead>
-              <TableHead>Username</TableHead>
-              <TableHead>Contact</TableHead>
-              <TableHead>Address</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`,
-              position: "relative",
-            }}
-          >
-            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-              const ref = refs[virtualRow.index];
-              return (
-                <TableRow
-                  key={ref.id}
-                  ref={(node) => {
-                    if (node) rowVirtualizer.measureElement(node);
-                  }}
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    transform: `translateY(${virtualRow.start}px)`,
-                    height: `${virtualRow.size}px`,
-                  }}
-                  className="grid grid-cols-5 items-center"
-                >
-                  <TableCell>{ref.name}</TableCell>
-                  <TableCell>{ref.username}</TableCell>
-                  <TableCell>{ref.contact}</TableCell>
-                  <TableCell>{ref.address}</TableCell>
-                  <TableCell className="w-[15%] text-right space-x-2">
-                    {(user?.role === "admin" || ref.createdBy === user?.id) && (
-                      <>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => {
-                            setSelectedRef(ref);
-                            setEditOpen(true);
-                          }}
-                        >
-                          Edit
-                        </Button>
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          onClick={() => {
-                            setSelectedRef(ref);
-                            setDeleteOpen(true);
-                          }}
-                        >
-                          Delete
-                        </Button>
-                      </>
-                    )}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
-
-      {/* Modals */}
-      <CreateReferenceDialog
-        open={open}
-        setOpen={setOpen}
-        onCreated={handleCreated}
+    <div className="space-y-5">
+      <PageHeader
+        section="Management"
+        icon={BookOpen}
+        title="References"
+        description={`${refs.length} references`}
+        actions={
+          <Button onClick={() => setOpen(true)} className="h-10 rounded-xl">
+            <Plus className="size-4" /> Add reference
+          </Button>
+        }
       />
+
+      <DataView
+        rows={pager.pageRows}
+        columns={columns}
+        rowKey={(r) => r.id}
+        loading={loading}
+        emptyIcon={BookOpen}
+        emptyTitle="No references yet"
+        mobileCard={(r) => (
+          <>
+            <div className="flex items-start justify-between gap-2">
+              <UserCell user={{ name: r.name, email: `@${r.username}` }} />
+              {actions(r)}
+            </div>
+            <div className="mt-3 space-y-1.5 border-t pt-3">
+              <CardField label="Contact">{r.contact || "—"}</CardField>
+              <CardField label="Address">{r.address || "—"}</CardField>
+            </div>
+          </>
+        )}
+      />
+
+      <Pagination
+        page={pager.page}
+        totalPages={pager.totalPages}
+        limit={pager.limit}
+        total={pager.total}
+        onPageChange={pager.setPage}
+        onLimitChange={pager.setLimit}
+      />
+
+      <CreateReferenceDialog open={open} setOpen={setOpen} onCreated={handleCreated} />
       <EditReferenceDialog
         open={editOpen}
         setOpen={setEditOpen}

@@ -93,7 +93,7 @@ export function DateRangeSelector({ startDate, endDate, onChange }: Props) {
           id="date"
           className="flex justify-center items-center font-normal"
         >
-          <CalendarArrowDown size={16} className=" text-[#16364d] opacity-80" />
+          <CalendarArrowDown size={16} className=" text-primary opacity-80" />
         </Button>
       </PopoverTrigger>
 

@@ -29,7 +29,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white p-2 border rounded shadow">
+      <div className="bg-card p-2 border rounded shadow">
         <p className="font-bold">Time: {minToString(label as number)}</p>
         <p>Speed: {payload[0].value} km/hr</p>
       </div>

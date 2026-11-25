@@ -26,7 +26,7 @@ export function SignalStrength({ value, size = "md" }: SignalStrengthProps) {
           key={i}
           className={cn(
             "w-1 rounded-sm transition-colors",
-            i < activeBars ? "bg-green-500" : "bg-gray-300"
+            i < activeBars ? "bg-success" : "bg-muted-foreground/25"
           )}
           style={{ height: barHeights[i] }}
         />

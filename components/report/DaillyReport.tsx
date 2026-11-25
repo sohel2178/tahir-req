@@ -86,7 +86,7 @@ function DaillyReport({ device }: { device: Device }) {
 
   return (
     <div className="w-full flex flex-col  p-4">
-      <div className="w-full flex flex-col gap-4 sticky top-20 left-0 right-0 background-light900_dark200 pb-4">
+      <div className="w-full flex flex-col gap-4 sticky top-20 left-0 right-0 bg-card pb-4">
         <Info dailyData={dailyData} device={device} />
         <div className="flex justify-between gap-2 items-center">
           <DevicePopOver />

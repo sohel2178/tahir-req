@@ -3,14 +3,12 @@
 import { useEffect, useState, useCallback } from "react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-} from "@/components/ui/table";
+import { Plus, Users } from "lucide-react";
+import { PageHeader } from "@/components/common/PageHeader";
+import { SearchInput } from "@/components/common/SearchInput";
+import { Pagination } from "@/components/common/Pagination";
+import { CardField, DataView, type Column } from "@/components/common/DataView";
+import { RoleBadge, RowActions, UserCell } from "@/components/users/UserBits";
 
 import { User } from "@/types/user";
 import { UserAPI } from "@/lib/api";
@@ -76,167 +74,99 @@ export default function UsersPage() {
   const handleUpdated = () => fetchUsers();
   const handleDeleted = () => fetchUsers();
 
+  const columns: Column<User>[] = [
+    {
+      header: "User",
+      cell: (u) => <UserCell user={u} />,
+    },
+    { header: "Role", cell: (u) => <RoleBadge role={u.role} /> },
+    {
+      header: "Phone",
+      cell: (u) => <span className="text-muted-foreground">{u.contact || "—"}</span>,
+    },
+    {
+      header: "Actions",
+      headClassName: "text-right",
+      className: "text-right",
+      cell: (u) => (
+        <RowActions
+          onEdit={() => {
+            setSelectedUser(u);
+            setEditOpen(true);
+          }}
+          onDelete={() => {
+            setSelectedUser(u);
+            setDeleteOpen(true);
+          }}
+        />
+      ),
+    },
+  ];
+
   return (
-    <div className="flex h-screen flex-col p-4 gap-4">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between gap-3">
-        <h1 className="text-2xl font-bold">
-          👥 Users ({total})
-        </h1>
+    <div className="space-y-5">
+      <PageHeader
+        section="Workspace"
+        icon={Users}
+        title="Users"
+        description={`${total} registered users`}
+        actions={
+          <>
+            <SearchInput
+              value={searchInput}
+              onChange={setSearchInput}
+              placeholder="Search users…"
+            />
+            <Button onClick={() => setCreateOpen(true)} className="h-10 rounded-xl">
+              <Plus className="size-4" /> Create user
+            </Button>
+          </>
+        }
+      />
 
-        <div className="flex gap-3">
-          <input
-            placeholder="Search users..."
-            value={searchInput}
-            onChange={(e) =>
-              setSearchInput(e.target.value)
-            }
-            className="border rounded-md px-3 py-2 w-62.5"
-          />
+      <DataView
+        rows={users}
+        columns={columns}
+        rowKey={(u) => u.id}
+        loading={loading}
+        emptyIcon={Users}
+        emptyTitle="No users found"
+        mobileCard={(u) => (
+          <>
+            <div className="flex items-start justify-between gap-2">
+              <UserCell user={u} />
+              <RowActions
+                onEdit={() => {
+                  setSelectedUser(u);
+                  setEditOpen(true);
+                }}
+                onDelete={() => {
+                  setSelectedUser(u);
+                  setDeleteOpen(true);
+                }}
+              />
+            </div>
+            <div className="mt-3 space-y-1.5 border-t pt-3">
+              <CardField label="Role">
+                <RoleBadge role={u.role} />
+              </CardField>
+              <CardField label="Phone">{u.contact || "—"}</CardField>
+            </div>
+          </>
+        )}
+      />
 
-          <Button
-            onClick={() => setCreateOpen(true)}
-          >
-            + Create User
-          </Button>
-        </div>
-      </div>
-
-      {/* Table */}
-      <div className="border rounded-lg overflow-hidden flex flex-col flex-1">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Email</TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead className="text-right">
-                Actions
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {loading && (
-              <TableRow>
-                <TableCell
-                  colSpan={5}
-                  className="text-center"
-                >
-                  Loading users...
-                </TableCell>
-              </TableRow>
-            )}
-
-            {!loading && users.length === 0 && (
-              <TableRow>
-                <TableCell
-                  colSpan={5}
-                  className="text-center"
-                >
-                  No users found
-                </TableCell>
-              </TableRow>
-            )}
-
-            {users.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell>
-                  {user.email}
-                </TableCell>
-
-                <TableCell>
-                  {user.name}
-                </TableCell>
-
-                <TableCell>
-                  <span className="px-2 py-1 rounded text-xs bg-green-100 text-green-700">
-                    {user.role}
-                  </span>
-                </TableCell>
-
-                <TableCell>
-                  {user.contact || "-"}
-                </TableCell>
-
-                <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        setSelectedUser(user);
-                        setEditOpen(true);
-                      }}
-                    >
-                      Edit
-                    </Button>
-
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      onClick={() => {
-                        setSelectedUser(user);
-                        setDeleteOpen(true);
-                      }}
-                    >
-                      Delete
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-
-      {/* Pagination */}
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span>Rows:</span>
-
-          <select
-            value={limit}
-            onChange={(e) => {
-              setLimit(Number(e.target.value));
-              setPage(1);
-            }}
-            className="border rounded px-2 py-1"
-          >
-            <option value={10}>10</option>
-            <option value={20}>20</option>
-            <option value={25}>25</option>
-            <option value={50}>50</option>
-          </select>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            disabled={page === 1}
-            onClick={() =>
-              setPage((p) => p - 1)
-            }
-          >
-            Prev
-          </Button>
-
-          <span>
-            Page {page} / {totalPages}
-          </span>
-
-          <Button
-            variant="outline"
-            disabled={page === totalPages}
-            onClick={() =>
-              setPage((p) => p + 1)
-            }
-          >
-            Next
-          </Button>
-        </div>
-      </div>
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        limit={limit}
+        total={total}
+        onPageChange={setPage}
+        onLimitChange={(l) => {
+          setLimit(l);
+          setPage(1);
+        }}
+      />
 
       {/* Dialogs */}
       <CreateUserDialog

@@ -14,9 +14,9 @@ const RangeDateTimePicker: React.FC<Props> = ({
   setEndDate,
 }) => {
   return (
-    <div className="flex flex-col bg-white/80 backdrop-blur-md px-3 py-2 rounded-md shadow-md gap-2">
+    <div className="flex flex-col bg-card/80 backdrop-blur-md px-3 py-2 rounded-md shadow-md gap-2">
       <div className="flex items-center gap-2">
-        <label className="text-sm text-gray-700">Start:</label>
+        <label className="text-sm text-foreground/80">Start:</label>
         <input
           type="datetime-local"
           value={
@@ -33,7 +33,7 @@ const RangeDateTimePicker: React.FC<Props> = ({
         />
       </div>
       <div className="flex items-center gap-2">
-        <label className="text-sm text-gray-700">End:</label>
+        <label className="text-sm text-foreground/80">End:</label>
         <input
           type="datetime-local"
           value={

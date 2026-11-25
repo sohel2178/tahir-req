@@ -4,34 +4,22 @@ import * as XLSX from "xlsx";
 
 import ClientSearch from "@/components/motion/ClientSearch";
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { PageHeader } from "@/components/common/PageHeader";
+import { Pagination } from "@/components/common/Pagination";
+import { CardField, DataView, type Column } from "@/components/common/DataView";
+import { useClientPagination } from "@/components/common/useClientPagination";
+import toast from "react-hot-toast";
 import { DeviceAPI } from "@/lib/api";
 import { Device } from "@/types/device";
-import { useVirtualizer } from "@tanstack/react-virtual";
-import { Download } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Download, UserMinus } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function UnAssignPage() {
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(false);
 
   const [tableDevices, setTableDevices] = useState<Device[]>([...devices]);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const parentRef = useRef<HTMLDivElement>(null);
-
-  const rowVirtualizer = useVirtualizer({
-    count: tableDevices.length,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => 56,
-    overscan: 5,
-  });
+  const pager = useClientPagination(tableDevices);
 
   useEffect(() => {
     fetchUnAssignDevices();
@@ -41,13 +29,6 @@ export default function UnAssignPage() {
     setTableDevices(devices);
   }, [devices]);
 
-  useEffect(() => {
-    const el = parentRef.current;
-    if (!el) return;
-    const handleScroll = () => setIsScrolled(el.scrollTop > 0);
-    el.addEventListener("scroll", handleScroll);
-    return () => el.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const fetchUnAssignDevices = async () => {
     try {
@@ -63,7 +44,7 @@ export default function UnAssignPage() {
 
   const onDownloadClick = () => {
     if (tableDevices.length === 0) {
-      alert("No devices available to download!");
+      toast.error("No devices available to download");
       return;
     }
 
@@ -99,89 +80,71 @@ export default function UnAssignPage() {
 
     XLSX.writeFile(workbook, "unassign_devices.xlsx");
   };
+  const columns: Column<Device>[] = [
+    { header: "Device ID", cell: (d) => <span className="font-mono text-sm font-semibold">{d.id}</span> },
+    { header: "Model", cell: (d) => d.device_model || "—" },
+    { header: "Reg. number", cell: (d) => d.registration_number || "—" },
+    {
+      header: "SIM",
+      cell: (d) => <span className="text-muted-foreground">{d.device_sim_number || "—"}</span>,
+    },
+    {
+      header: "Center number",
+      cell: (d) => <span className="text-muted-foreground">{d.center_number || "—"}</span>,
+    },
+  ];
+
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden p-3 sm:p-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
-        <h1 className="text-xl sm:text-2xl font-bold text-center sm:text-left">
-          👥 UnAssign Devices ({tableDevices.length})
-        </h1>
+    <div className="space-y-5">
+      <PageHeader
+        section="Fleet"
+        icon={UserMinus}
+        title="Unassigned Devices"
+        description={`${tableDevices.length} devices waiting for a customer`}
+        actions={
+          <>
+            <ClientSearch
+              callback={setTableDevices}
+              data={devices}
+              fields={["id", "registration_number", "device_sim_number", "center_number"]}
+              placeholder="Search devices…"
+              otherClasses="!h-10 w-full sm:w-72 grow-0"
+            />
+            <Button onClick={onDownloadClick} variant="outline" className="h-10 rounded-xl">
+              <Download className="size-4" /> Export
+            </Button>
+          </>
+        }
+      />
 
-        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-          <Button onClick={onDownloadClick} variant="outline">
-            <Download className="text-xl sm:text-2xl" />
-          </Button>
-          <ClientSearch
-            callback={setTableDevices}
-            data={devices}
-            fields={[
-              "id",
-              "registration_number",
-              "device_sim_number",
-              "center_number",
-            ]}
-            imgSrc="/icons/search.svg"
-            placeholder="Search devices.."
-            otherClasses="w-full sm:w-[300px] lg:w-[400px]"
-          />
+      <DataView
+        rows={pager.pageRows}
+        columns={columns}
+        rowKey={(d) => d._id ?? d.id}
+        loading={loading}
+        emptyIcon={UserMinus}
+        emptyTitle="No unassigned devices"
+        mobileCard={(d) => (
+          <>
+            <p className="font-mono text-sm font-semibold">{d.id}</p>
+            <div className="mt-3 space-y-1.5 border-t pt-3">
+              <CardField label="Model">{d.device_model || "—"}</CardField>
+              <CardField label="Reg. number">{d.registration_number || "—"}</CardField>
+              <CardField label="SIM">{d.device_sim_number || "—"}</CardField>
+              <CardField label="Center number">{d.center_number || "—"}</CardField>
+            </div>
+          </>
+        )}
+      />
 
-          {/* <Button onClick={onDownloadClick} variant="outline">
-            <Download className="text-xl sm:text-2xl" />
-          </Button> */}
-        </div>
-
-        {/* <div className="flex justify-between items-center mx-6">
-          <Button onClick={onDownloadClick} variant="outline">
-            <Download className="text-xl sm:text-2xl" />
-          </Button>
-        </div> */}
-      </div>
-
-      {/* Desktop Table */}
-      <div className="border rounded-lg overflow-hidden flex flex-col flex-1">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Device ID</TableHead>
-              <TableHead>Model</TableHead>
-              <TableHead>Reg Number</TableHead>
-              <TableHead>SIM</TableHead>
-              <TableHead>Center Number</TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {loading && (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center">
-                  Loading devices...
-                </TableCell>
-              </TableRow>
-            )}
-
-            {!loading && devices.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center">
-                  No devices found
-                </TableCell>
-              </TableRow>
-            )}
-
-            {tableDevices.map((device) => (
-              <TableRow key={device._id}>
-                <TableCell>{device.id}</TableCell>
-
-                <TableCell>{device.device_model}</TableCell>
-
-                <TableCell>{device.registration_number}</TableCell>
-
-                <TableCell>{device.device_sim_number}</TableCell>
-                <TableCell>{device.center_number}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <Pagination
+        page={pager.page}
+        totalPages={pager.totalPages}
+        limit={pager.limit}
+        total={pager.total}
+        onPageChange={pager.setPage}
+        onLimitChange={pager.setLimit}
+      />
     </div>
   );
 }

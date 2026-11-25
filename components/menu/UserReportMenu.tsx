@@ -1,45 +1,33 @@
 "use client";
 
+import { MoreVertical } from "lucide-react";
+import { useRouter } from "next/navigation";
+
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-import { MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRouter, usePathname } from "next/navigation";
 import { userDeviceRoutes } from "@/lib/routes";
 
 export default function ReportsMenu({ deviceId }: { deviceId: string }) {
   const router = useRouter();
-  const pathname = usePathname();
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <MoreVertical className="h-4 w-4" />
+        <Button variant="ghost" size="icon" className="size-8 rounded-lg" aria-label="Vehicle menu">
+          <MoreVertical className="size-4" />
         </Button>
       </DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end" className="space-y-2 z-[9999]">
-        {userDeviceRoutes
-          .filter(
-            (route) =>
-              !pathname.endsWith(`/user/devices/${deviceId}/${route.path}`)
-          )
-          .map((route) => (
-            <DropdownMenuItem
-              key={route.path}
-              onClick={() =>
-                router.push(`/user/devices/${deviceId}/${route.path}`)
-              }
-            >
-              {route.name}
-            </DropdownMenuItem>
-          ))}
+      <DropdownMenuContent align="end" className="w-48 rounded-xl">
+        {userDeviceRoutes.map((route) => (
+          <DropdownMenuItem key={route.name} onClick={() => router.push(route.href(deviceId))}>
+            {route.name}
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );

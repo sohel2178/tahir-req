@@ -1,3 +1,6 @@
+import { Bell } from "lucide-react";
+import { ComingSoon } from "@/components/common/ComingSoon";
+
 export default function NotificationPage() {
-  return <div>NotificationPage</div>; // no UI, just redirect
+  return <ComingSoon title="Notifications" section="Management" icon={Bell} />;
 }

@@ -19,7 +19,7 @@ import { SpeedFrequency } from "@/types/report";
 // }) => {
 //   if (active && payload && payload.length) {
 //     return (
-//       <div className="bg-white p-2 border rounded shadow">
+//       <div className="bg-card p-2 border rounded shadow">
 //         <p className="font-bold">Speed: {label} km/hr</p>
 //         <p>Count: {payload[0].value}</p>
 //       </div>
@@ -40,7 +40,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white p-2 border rounded shadow">
+      <div className="bg-card p-2 border rounded shadow">
         <p className="font-bold">Speed: {label} km/hr</p>
         <p>Count: {payload[0].value}</p>
       </div>

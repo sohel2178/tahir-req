@@ -37,187 +37,624 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
+/* ---------- Tiktiki theme (brand navy #16364d) ---------- */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --brand: oklch(0.329 0.054 239);           /* #16364d */
+  --brand-foreground: oklch(0.985 0 0);
+
+  --background: oklch(0.968 0.003 197);      /* ~#EFF1F1 */
+  --foreground: oklch(0.21 0.03 245);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.21 0.03 245);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.21 0.03 245);
+  --primary: oklch(0.329 0.054 239);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.955 0.01 240);
+  --secondary-foreground: oklch(0.329 0.054 239);
+  --muted: oklch(0.955 0.008 240);
+  --muted-foreground: oklch(0.54 0.025 245);
+  --accent: oklch(0.94 0.018 237);
+  --accent-foreground: oklch(0.329 0.054 239);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --success: oklch(0.62 0.16 150);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.75 0.16 70);
+  --warning-foreground: oklch(0.25 0.05 70);
+  --border: oklch(0.915 0.008 240);
+  --input: oklch(0.905 0.01 240);
+  --ring: oklch(0.329 0.054 239 / 45%);
+  --chart-1: oklch(0.329 0.054 239);
+  --chart-2: oklch(0.62 0.16 150);
+  --chart-3: oklch(0.6 0.13 230);
+  --chart-4: oklch(0.75 0.16 70);
+  --chart-5: oklch(0.6 0.2 25);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.21 0.03 245);
+  --sidebar-primary: oklch(0.329 0.054 239);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.95 0.015 237);
+  --sidebar-accent-foreground: oklch(0.329 0.054 239);
+  --sidebar-border: oklch(0.915 0.008 240);
+  --sidebar-ring: oklch(0.329 0.054 239 / 45%);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.17 0.022 245);       /* ~#0b1620 */
+  --foreground: oklch(0.96 0.005 240);
+  --card: oklch(0.215 0.028 242);            /* ~#112331 */
+  --card-foreground: oklch(0.96 0.005 240);
+  --popover: oklch(0.235 0.03 242);
+  --popover-foreground: oklch(0.96 0.005 240);
+  --primary: oklch(0.72 0.09 232);           /* light navy/sky for contrast */
+  --primary-foreground: oklch(0.17 0.03 245);
+  --secondary: oklch(0.27 0.03 242);
+  --secondary-foreground: oklch(0.96 0.005 240);
+  --muted: oklch(0.26 0.025 242);
+  --muted-foreground: oklch(0.7 0.02 240);
+  --accent: oklch(0.28 0.035 240);
+  --accent-foreground: oklch(0.96 0.005 240);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --success: oklch(0.72 0.15 150);
+  --success-foreground: oklch(0.17 0.03 150);
+  --warning: oklch(0.8 0.15 75);
+  --warning-foreground: oklch(0.2 0.04 70);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.09 232 / 50%);
+  --chart-1: oklch(0.72 0.09 232);
+  --chart-2: oklch(0.72 0.15 150);
+  --chart-3: oklch(0.65 0.14 260);
+  --chart-4: oklch(0.8 0.15 75);
+  --chart-5: oklch(0.68 0.2 25);
+  --sidebar: oklch(0.195 0.026 244);
+  --sidebar-foreground: oklch(0.96 0.005 240);
+  --sidebar-primary: oklch(0.72 0.09 232);
+  --sidebar-primary-foreground: oklch(0.17 0.03 245);
+  --sidebar-accent: oklch(0.27 0.035 240);
+  --sidebar-accent-foreground: oklch(0.96 0.005 240);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.72 0.09 232 / 50%);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground;
   }
+  /* Prevent iOS auto-zoom on focus */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
 }
 
-/* @layer utilities {
-  .background-light850_dark100 {
-    @apply bg-light-850 dark:bg-dark-100;
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
   }
-  .background-light900_dark200 {
-    @apply bg-light-900 dark:bg-dark-200;
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Live tracking tokens (sultan names → tiktiki theme) ---------- */
+@theme inline {
+  --color-asphalt: var(--foreground);
+  --color-asphalt-soft: var(--muted-foreground);
+  --color-fog: var(--muted);
+  --color-beacon: var(--primary);
+  --color-beacon-ink: var(--primary);
+  --color-go: var(--success);
+  --color-go-ink: color-mix(in oklab, var(--success) 85%, black);
+  --color-wait: var(--warning);
+  --color-wait-ink: color-mix(in oklab, var(--warning) 70%, var(--foreground));
+  --color-halt: var(--destructive);
+  --color-halt-ink: var(--destructive);
+  --font-signage: var(--font-barlow-signage), var(--font-geist-sans), sans-serif;
+  --shadow-float: 0 10px 30px -8px rgb(0 0 0 / 0.28), 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+/* ---------- Live map markers & info window (ported from sultan-tracker) ---------- */
+/* -------------------------------------------------------------------------- */
+/* Selected vehicle pulse                                                     */
+/* -------------------------------------------------------------------------- */
+
+.sultan-selected-vehicle {
+  position: relative;
+}
+
+/* Pulse ring: selected vehicle with engine (ACC) on only */
+.sultan-tracker-vehicle-marker[data-acc="on"] .sultan-selected-vehicle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 66px;
+  height: 66px;
+  transform: translate(-50%, -50%);
+  border: 2px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  border-radius: 9999px;
+  animation: sultan-vehicle-pulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.sultan-tracker-vehicle-marker {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+@keyframes sultan-vehicle-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0.9;
   }
 
-  .background-light900_dark300 {
-    @apply bg-light-900 dark:bg-dark-300;
+  70% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0;
   }
 
-  .background-light800_darkgradient {
-    @apply bg-light-800 dark:dark-gradient;
+  100% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* ========================================================================== */
+/* Google Maps InfoWindow (Live Tracking)                                     */
+/* ========================================================================== */
+
+.gm-style .gm-style-iw-c:has(.sultan-popup-content, .sultan-popup-card, .vehicle-info) {
+  padding: 0 !important;
+  border-radius: 14px;
+  box-shadow:
+    0 10px 30px -8px rgb(0 0 0 / 0.32),
+    0 1px 3px rgb(0 0 0 / 0.12);
+  background: var(--popover) !important;
+}
+
+.gm-style .gm-style-iw-tc::after {
+  background: var(--popover) !important;
+}
+
+.gm-style .gm-style-iw-c:has(.sultan-popup-content, .sultan-popup-card, .vehicle-info) .gm-style-iw-d {
+  overflow: hidden !important;
+}
+
+/*
+ * Float the close button over the card instead of
+ * reserving a header row above it.
+ */
+.gm-style .gm-style-iw-c:has(.sultan-popup-content, .sultan-popup-card, .vehicle-info) .gm-style-iw-chr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.gm-style .gm-style-iw-c:has(.sultan-popup-content, .sultan-popup-card, .vehicle-info) .gm-ui-hover-effect {
+  width: 32px !important;
+  height: 32px !important;
+  margin: 4px;
+  border-radius: 8px;
+}
+
+.gm-style .gm-style-iw-c:has(.sultan-popup-content, .sultan-popup-card, .vehicle-info) .gm-ui-hover-effect span {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 7px !important;
+}
+
+.gm-style .gm-style-iw-c:has(.sultan-popup-content, .sultan-popup-card, .vehicle-info) .gm-ui-hover-effect:hover {
+  background: var(--muted) !important;
+}
+
+/* ========================================================================== */
+/* Live tracking: lane markings                                               */
+/* ========================================================================== */
+
+/*
+ * Dashed road lane line, used as the divider and selection mark
+ * on the live tracking page. Colour comes from currentColor.
+ */
+.lane-dash {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 10px,
+    transparent 10px 17px
+  );
+}
+
+.lane-dash-y {
+  width: 3px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    currentColor 0 10px,
+    transparent 10px 16px
+  );
+}
+
+/* ========================================================================== */
+/* Live map vehicle marker (see createVehicleIcon.tsx)                        */
+/* ========================================================================== */
+
+.sultan-vehicle-svg {
+  filter: drop-shadow(0 1.5px 2px rgb(30 32 36 / 0.45));
+}
+
+/* Body paint: red with engine off, green with engine on */
+
+.sultan-tracker-vehicle-marker .vehicle-paint {
+  fill: #e04848;
+}
+
+.sultan-tracker-vehicle-marker .vehicle-paint-side {
+  fill: #b33030;
+}
+
+.sultan-tracker-vehicle-marker .vehicle-paint-roof {
+  fill: #ec7272;
+}
+
+.sultan-tracker-vehicle-marker .vehicle-paint,
+.sultan-tracker-vehicle-marker .vehicle-paint-side,
+.sultan-tracker-vehicle-marker .vehicle-paint-roof {
+  transition: fill 0.4s ease;
+}
+
+.sultan-tracker-vehicle-marker .vehicle-headlight {
+  fill: #c9cdd2;
+  transition: fill 0.4s ease;
+}
+
+.sultan-tracker-vehicle-marker .vehicle-taillight {
+  fill: #9e2a2a;
+  transition: fill 0.4s ease;
+}
+
+.sultan-tracker-vehicle-marker .vehicle-beam {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Engine on: green paint, lights lit */
+
+.sultan-tracker-vehicle-marker[data-acc="on"] .vehicle-paint {
+  fill: #22a55b;
+}
+
+.sultan-tracker-vehicle-marker[data-acc="on"] .vehicle-paint-side {
+  fill: #17803f;
+}
+
+.sultan-tracker-vehicle-marker[data-acc="on"] .vehicle-paint-roof {
+  fill: #4cc07d;
+}
+
+.sultan-tracker-vehicle-marker[data-acc="on"] .vehicle-headlight {
+  fill: #ffe7a8;
+}
+
+.sultan-tracker-vehicle-marker[data-acc="on"] .vehicle-taillight {
+  fill: #e53935;
+}
+
+.sultan-tracker-vehicle-marker[data-acc="on"] .vehicle-beam {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sultan-tracker-vehicle-marker[data-acc="on"] .sultan-selected-vehicle::before {
+    animation: none;
   }
 
-  .background-light800_dark400 {
-    @apply bg-light-800 dark:bg-dark-400 !important;
+  .sultan-tracker-vehicle-marker .vehicle-paint,
+  .sultan-tracker-vehicle-marker .vehicle-paint-side,
+  .sultan-tracker-vehicle-marker .vehicle-paint-roof,
+  .sultan-tracker-vehicle-marker .vehicle-headlight,
+  .sultan-tracker-vehicle-marker .vehicle-taillight,
+  .sultan-tracker-vehicle-marker .vehicle-beam {
+    transition: none;
   }
+}
 
-  .background-light700_dark400 {
-    @apply bg-light-700 dark:bg-dark-400;
-  }
+/* ========================================================================== */
+/* Live map vehicle info window (see vehicleInfoHtml.ts)                      */
+/* ========================================================================== */
 
-  .background-light700_dark300 {
-    @apply bg-light-700 dark:bg-dark-300;
-  }
+.vehicle-info {
+  --vi-asphalt: var(--popover-foreground);
+  --vi-soft: var(--muted-foreground);
+  --vi-fog: var(--muted);
+  --vi-go: var(--success);
+  --vi-go-ink: var(--success);
+  --vi-wait: var(--warning);
+  --vi-wait-ink: var(--warning);
+  --vi-halt: var(--destructive);
+  --vi-halt-ink: var(--destructive);
+  --vi-signage: var(--font-barlow-signage), var(--font-geist-sans), sans-serif;
 
-  .background-light800_dark400 {
-    @apply bg-light-800 dark:bg-dark-400;
-  }
+  width: min(296px, 78vw);
+  padding: 14px 16px 16px;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vi-asphalt);
+  text-align: left;
+}
 
-  .background-light800_dark300 {
-    @apply bg-light-800 dark:bg-dark-300 !important;
-  }
+.vehicle-info p,
+.vehicle-info dl,
+.vehicle-info dd {
+  margin: 0;
+}
 
-  .background-light800_dark200 {
-    @apply bg-light-800 dark:bg-dark-200;
-  }
+/* Header: plate chip, then type and owner. Right padding clears
+   Google's floating close button. */
 
-  .background-dark400_light900 {
-    @apply dark:bg-dark-400 bg-light-900 !important;
-  }
+.vehicle-info .vi-head {
+  padding-right: 32px;
+}
 
-  .text-dark100_light900 {
-    @apply text-dark-100 dark:text-light-900 !important;
-  }
+.vehicle-info .vi-plate {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 7px;
+  border: 1.5px solid var(--vi-asphalt);
+  border-radius: 5px;
+  font-family: var(--vi-signage);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
 
-  .text-dark200_light900 {
-    @apply text-dark-200 dark:text-light-900;
-  }
+.vehicle-info .vi-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--vi-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
 
-  .text-dark200_light800 {
-    @apply text-dark-200 dark:text-light-800 !important;
-  }
+.vehicle-info .vi-meta span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  .text-dark300_light700 {
-    @apply text-dark-300 dark:text-light-700;
-  }
+/* Now: big speed and status */
 
-  .text-dark400_light700 {
-    @apply text-dark-400 dark:text-light-700;
-  }
+.vehicle-info .vi-now {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
 
-  .text-dark500_light700 {
-    @apply text-dark-500 dark:text-light-700 !important;
-  }
+.vehicle-info .vi-speed {
+  font-family: var(--vi-signage);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
 
-  .text-dark500_light500 {
-    @apply text-dark-500 dark:text-light-500;
-  }
+.vehicle-info .vi-speed.is-moving {
+  color: var(--vi-go-ink);
+}
 
-  .text-dark500_light400 {
-    @apply text-dark-500 dark:text-light-400;
-  }
+.vehicle-info .vi-speed span {
+  margin-left: 4px;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vi-soft);
+}
 
-  .text-dark300_light900 {
-    @apply text-dark-300 dark:text-light-900 !important;
-  }
+.vehicle-info .vi-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
 
-  .text-dark400_light800 {
-    @apply text-dark-400 dark:text-light-800;
-  }
+.vehicle-info .vi-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
 
-  .text-light400_light500 {
-    @apply text-light-400 dark:text-light-500 !important;
-  }
+.vehicle-info .vi-status--moving { color: var(--vi-go-ink); }
+.vehicle-info .vi-status--moving i { background: var(--vi-go); }
+.vehicle-info .vi-status--idle { color: var(--vi-wait-ink); }
+.vehicle-info .vi-status--idle i { background: var(--vi-wait); }
+.vehicle-info .vi-status--stopped { color: var(--vi-soft); }
+.vehicle-info .vi-status--stopped i { background: rgb(98 102 109 / 0.6); }
+.vehicle-info .vi-status--offline { color: var(--vi-halt-ink); }
+.vehicle-info .vi-status--offline i { background: var(--vi-halt); }
 
-  .text-dark400_light500 {
-    @apply text-dark-400 dark:text-light-500;
-  }
+/* Lane-marking divider, same as the vehicle list */
 
-  .text-dark400_light900 {
-    @apply text-dark-400 dark:text-light-900 !important;
-  }
+.vehicle-info .vi-rule {
+  height: 2px;
+  margin: 12px 0;
+  color: rgb(58 61 66 / 0.14);
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 10px,
+    transparent 10px 17px
+  );
+}
 
-  .text-light400_light500 {
-    @apply text-light-400 dark:text-light-500 !important;
-  }
-} */
+/* Where and when */
+
+.vehicle-info .vi-address {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.vehicle-info .vi-address.is-loading {
+  color: var(--vi-soft);
+}
+
+.vehicle-info .vi-updated {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--vi-soft);
+}
+
+.vehicle-info .vi-updated.is-stale {
+  color: var(--vi-halt-ink);
+  font-weight: 500;
+}
+
+/* Identifiers: device ID, chassis, SIM (admin) */
+
+.vehicle-info .vi-ids {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 14px;
+  margin-top: 12px;
+}
+
+.vehicle-info .vi-id {
+  display: contents;
+}
+
+.vehicle-info .vi-id dt {
+  color: var(--vi-soft);
+  font-size: 12px;
+}
+
+.vehicle-info .vi-id dd {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--vi-signage);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+/* Health readout */
+
+.vehicle-info .vi-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vi-fog);
+}
+
+.vehicle-info .vi-cell {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vehicle-info .vi-cell dt {
+  color: var(--vi-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.vehicle-info .vi-cell dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--vi-signage);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vehicle-info .vi-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+.vehicle-info .vi-dot--go { background: var(--vi-go); }
+.vehicle-info .vi-dot--wait { background: var(--vi-wait); }
+.vehicle-info .vi-dot--halt { background: var(--vi-halt); }
+.vehicle-info .vi-dot--off { background: rgb(98 102 109 / 0.45); }
+
+/* Mobile sheet: same card body, laid out by the sheet itself */
+
+.vehicle-info.is-sheet {
+  width: auto;
+  padding: 0 0 4px;
+}
+

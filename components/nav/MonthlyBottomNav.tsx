@@ -17,7 +17,7 @@ export function MonthlyBottomBottomNav({
   setActiveIndex: (index: number) => void;
 }) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-2">
+    <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t bg-card/95 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur">
       {nav.map((n) => {
         const active = activeIndex === nav.indexOf(n);
         const Icon = n.icon;
@@ -26,11 +26,11 @@ export function MonthlyBottomBottomNav({
             key={n.label}
             className={cn(
               "flex flex-col items-center text-xs",
-              active ? "text-[#16364d] font-semibold" : "text-gray-400"
+              active ? "text-primary font-semibold" : "text-muted-foreground"
             )}
             onClick={() => setActiveIndex(nav.indexOf(n))}
           >
-            <Icon className={cn("h-5 w-5 mb-1", active && "text-[#16364d]")} />
+            <Icon className={cn("h-5 w-5 mb-1", active && "text-primary")} />
             {n.label}
           </div>
         );

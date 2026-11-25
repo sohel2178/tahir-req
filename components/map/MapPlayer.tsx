@@ -1,4 +1,6 @@
 "use client";
+import { LOADER_OPTIONS } from "@/lib/googleMaps";
+import { useMapStyles } from "@/hooks/useMapStyles";
 
 import { GoogleMap, Polyline, useJsApiLoader } from "@react-google-maps/api";
 import { useEffect, useRef, useState } from "react";
@@ -20,6 +22,7 @@ const containerStyle = {
 };
 
 export default function MapPlayer({ data }: { data: Location[] }) {
+  const mapStyles = useMapStyles();
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [animationDuration, setAnimationDuration] = useState(1024); // ms
@@ -32,10 +35,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
   const bearingValue = useMotionValue(0);
 
   // ✅ Load Google Maps API
-  const { isLoaded } = useJsApiLoader({
-    id: "google-map-script",
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
-  });
+  const { isLoaded } = useJsApiLoader(LOADER_OPTIONS);
 
   // 🧭 Smooth bearing interpolation
   useEffect(() => {
@@ -162,6 +162,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
         options={{
           disableDefaultUI: true,
           mapTypeId: "roadmap",
+          styles: mapStyles,
         }}
       >
         <Polyline
@@ -175,7 +176,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
       </GoogleMap>
 
       {/* 🎛️ Controls */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center bg-white/90 backdrop-blur-md px-5 py-3 rounded-full gap-4 shadow-lg">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center bg-card/90 backdrop-blur-md px-5 py-3 rounded-full gap-4 shadow-lg">
         <button
           onClick={() => setIsPlaying((p) => !p)}
           className="bg-blue-500 text-white rounded-full px-4 py-2 font-semibold"
@@ -187,7 +188,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setAnimationDuration((d) => Math.max(100, d / 2))}
-            className="bg-green-500 text-white rounded-full px-3 py-1"
+            className="bg-success text-white rounded-full px-3 py-1"
           >
             ⏩ Faster
           </button>
@@ -197,7 +198,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
           >
             🐢 Slower
           </button>
-          <span className="text-sm text-gray-700 ml-1 font-semibold">
+          <span className="text-sm text-foreground/80 ml-1 font-semibold">
             {((1000 / animationDuration) * 1).toFixed(1)}x
           </span>
         </div>
@@ -215,10 +216,10 @@ export default function MapPlayer({ data }: { data: Location[] }) {
       {/* 🧭 Info */}
 
       <div className="absolute top-16 left-1/2 -translate-x-1/2">
-        <div className="flex flex-col sm:flex-row items-center sm:items-end gap-3 sm:gap-6 bg-white/80 backdrop-blur-md border border-gray-200/60 shadow-lg rounded-2xl px-6 py-4">
+        <div className="flex flex-col sm:flex-row items-center sm:items-end gap-3 sm:gap-6 bg-card/80 backdrop-blur-md border border-border/60 shadow-lg rounded-2xl px-6 py-4">
           {/* Speed */}
           <div className="flex items-center gap-2">
-            <div className="bg-blue-100 text-blue-600 p-2 rounded-full">
+            <div className="bg-primary/10 text-primary p-2 rounded-full">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="w-5 h-5"
@@ -235,8 +236,8 @@ export default function MapPlayer({ data }: { data: Location[] }) {
               </svg>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-xs text-gray-500 font-medium">Speed</span>
-              <span className="text-base font-semibold text-gray-900">
+              <span className="text-xs text-muted-foreground font-medium">Speed</span>
+              <span className="text-base font-semibold text-foreground">
                 {data[index].geo.speed} km/h
               </span>
             </div>
@@ -245,7 +246,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
           {/* ACC */}
           <div className="flex items-center gap-2">
             <div
-              className={`p-2 rounded-full ${data[index].geo.acc === "ON" ? "bg-green-100 text-green-600" : "bg-red-100 text-red-600"}`}
+              className={`p-2 rounded-full ${data[index].geo.acc === "ON" ? "bg-success/15 text-success" : "bg-destructive/10 text-destructive"}`}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -263,9 +264,9 @@ export default function MapPlayer({ data }: { data: Location[] }) {
               </svg>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-xs text-gray-500 font-medium">ACC</span>
+              <span className="text-xs text-muted-foreground font-medium">ACC</span>
               <span
-                className={`text-base font-semibold ${data[index].geo.acc === "ON" ? "text-green-600" : "text-red-600"}`}
+                className={`text-base font-semibold ${data[index].geo.acc === "ON" ? "text-success" : "text-destructive"}`}
               >
                 {data[index].geo.acc}
               </span>
@@ -274,7 +275,7 @@ export default function MapPlayer({ data }: { data: Location[] }) {
 
           {/* Time */}
           <div className="flex items-center gap-2">
-            <div className="bg-yellow-100 text-yellow-600 p-2 rounded-full">
+            <div className="bg-warning/15 text-warning p-2 rounded-full">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="w-5 h-5"
@@ -291,8 +292,8 @@ export default function MapPlayer({ data }: { data: Location[] }) {
               </svg>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-xs text-gray-500 font-medium">Time</span>
-              <span className="text-base font-semibold text-gray-900">
+              <span className="text-xs text-muted-foreground font-medium">Time</span>
+              <span className="text-base font-semibold text-foreground">
                 {formatLocalTimeTimeOnly(data[index].devicetime)}
               </span>
             </div>
@@ -317,10 +318,10 @@ export default function MapPlayer({ data }: { data: Location[] }) {
               </svg>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-xs text-gray-500 font-medium">
+              <span className="text-xs text-muted-foreground font-medium">
                 Distance
               </span>
-              <span className="text-base font-semibold text-gray-900">
+              <span className="text-base font-semibold text-foreground">
                 {(
                   getDistancefromLocations(data.slice(0, index + 1)) / 1000
                 ).toFixed(2)}{" "}

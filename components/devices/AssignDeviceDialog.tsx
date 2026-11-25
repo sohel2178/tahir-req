@@ -99,7 +99,7 @@ export default function AssignDeviceDialog({
               {search && (
                 <X
                   size={18}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-800"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
                   onClick={handleClear}
                 />
               )}
@@ -114,7 +114,7 @@ export default function AssignDeviceDialog({
                 >
                   <div>
                     <p className="font-medium">{u.name}</p>
-                    <p className="text-sm text-gray-500">{u.email}</p>
+                    <p className="text-sm text-muted-foreground">{u.email}</p>
                   </div>
 
                   {assignedUserId ===
@@ -132,7 +132,7 @@ export default function AssignDeviceDialog({
             </div>
           </>
         ) : (
-          <p className="text-sm text-gray-500">No device selected</p>
+          <p className="text-sm text-muted-foreground">No device selected</p>
         )}
 
         <DialogFooter>

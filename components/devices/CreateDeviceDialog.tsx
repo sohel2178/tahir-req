@@ -147,14 +147,14 @@ export default function CreateDeviceDialog({
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 py-2">
           {errorMsg && (
-            <p className="text-red-500 text-sm font-semibold">{errorMsg}</p>
+            <p className="text-destructive text-sm font-semibold">{errorMsg}</p>
           )}
           {/* IMEI */}
           <div>
             <Label htmlFor="id">Device IMEI</Label>
             <Input id="id" {...register("id")} />
             {errors.id && (
-              <p className="text-red-500 text-sm">{errors.id.message}</p>
+              <p className="text-destructive text-sm">{errors.id.message}</p>
             )}
           </div>
 
@@ -166,7 +166,7 @@ export default function CreateDeviceDialog({
               {...register("registration_number")}
             />
             {errors.registration_number && (
-              <p className="text-red-500 text-sm">
+              <p className="text-destructive text-sm">
                 {errors.registration_number.message}
               </p>
             )}
@@ -200,7 +200,7 @@ export default function CreateDeviceDialog({
               ))}
             </select>
             {errors.device_model && (
-              <p className="text-red-500 text-sm">
+              <p className="text-destructive text-sm">
                 {errors.device_model.message}
               </p>
             )}
@@ -222,7 +222,7 @@ export default function CreateDeviceDialog({
               ))}
             </select>
             {errors.reference && (
-              <p className="text-red-500 text-sm">{errors.reference.message}</p>
+              <p className="text-destructive text-sm">{errors.reference.message}</p>
             )}
           </div>
 
@@ -244,7 +244,7 @@ export default function CreateDeviceDialog({
             </select>
 
             {errors.vehicle_type && (
-              <p className="text-red-500 text-sm">
+              <p className="text-destructive text-sm">
                 {errors.vehicle_type.message}
               </p>
             )}
@@ -255,7 +255,7 @@ export default function CreateDeviceDialog({
             <Label htmlFor="device_sim_number">Device SIM Number</Label>
             <Input id="device_sim_number" {...register("device_sim_number")} />
             {errors.device_sim_number && (
-              <p className="text-red-500 text-sm">
+              <p className="text-destructive text-sm">
                 {errors.device_sim_number.message}
               </p>
             )}

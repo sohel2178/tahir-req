@@ -57,7 +57,7 @@ const RecyclerView: React.FC<RecyclerViewProps> = ({
                 transform: `translateY(${virtualRow.start}px)`,
                 height: `${virtualRow.size}px`,
               }}
-              className="flex w-full p-1 background-light900_dark200"
+              className="flex w-full p-1 bg-card"
             >
               <Link
                 href={pathname.replace(selectedDevice.id!, item.id!)}
@@ -68,7 +68,7 @@ const RecyclerView: React.FC<RecyclerViewProps> = ({
                     "flex border rounded-md w-full h-full flex-col px-4 cursor-pointer",
                     item.id === selectedDevice.id
                       ? "bg-primary-500"
-                      : "background-light900_dark200",
+                      : "bg-card",
                   )}
                 >
                   <span>{item.registration_number}</span>
@@ -83,7 +83,14 @@ const RecyclerView: React.FC<RecyclerViewProps> = ({
   );
 };
 
+/** Path-swapping device switcher; hidden on /reports/* where ReportVehiclePicker is used. */
 function DevicePopOver() {
+  const pathname = usePathname();
+  if (pathname.includes("/reports/")) return null;
+  return <DevicePopOverInner />;
+}
+
+function DevicePopOverInner() {
   const { selectedDevice } = useMapStore();
   const [devices, setDevices] = useState<Device[]>([]);
   const [search, setSearch] = useState("");
@@ -131,7 +138,7 @@ function DevicePopOver() {
 
       <PopoverContent
         align="start"
-        className="bg-white dark:bg-gray-800 light-border w-[300px]"
+        className="bg-card light-border w-[300px]"
       >
         <div className="flex w-full flex-col gap-2">
           <input

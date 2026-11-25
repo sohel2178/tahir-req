@@ -22,13 +22,13 @@ export default function ExpandRow({
   return (
     <div className="w-full flex flex-col">
       {/* Header */}
-      <div className="bg-white shadow-md flex justify-between items-center">
-        <div className="w-14 h-14 flex justify-center items-center text-white bg-[#16364d]">
+      <div className="bg-card shadow-md flex justify-between items-center">
+        <div className="w-14 h-14 flex justify-center items-center text-white bg-brand">
           <p>{item._id.day}</p>
         </div>
 
         <div className="flex items-center mr-2 gap-2">
-          <h2 className="text-md text-gray-900 font-medium uppercase">
+          <h2 className="text-md text-foreground font-medium uppercase">
             {(item.distance / 1000).toFixed(2)} km
           </h2>
 
@@ -38,7 +38,7 @@ export default function ExpandRow({
             onClick={() => setOpen((v) => !v)}
             className="cursor-pointer"
           >
-            <ChevronDown className="text-gray-500" size={24} />
+            <ChevronDown className="text-muted-foreground" size={24} />
           </motion.span>
         </div>
       </div>

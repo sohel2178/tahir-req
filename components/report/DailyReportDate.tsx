@@ -29,7 +29,7 @@
 //       </PopoverTrigger>
 
 //       <PopoverContent
-//         className="w-auto p-4 background-light900_dark200 light-border"
+//         className="w-auto p-4 bg-card light-border"
 //         align="end"
 //       >
 //         <DayPicker

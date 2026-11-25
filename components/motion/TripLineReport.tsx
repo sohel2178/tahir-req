@@ -42,7 +42,7 @@ function TripLineReport({ trips }: Props) {
         </PopoverTrigger>
 
         <PopoverContent
-          className="w-auto p-0 background-light900_dark200 light-border"
+          className="w-auto p-0 bg-card light-border"
           align="end"
         >
           <div className="flex justify-center items-center p-4">
@@ -53,7 +53,7 @@ function TripLineReport({ trips }: Props) {
     );
   };
   return (
-    <div className="w-full flex bg-gray-600 h-[40px] p-[1px] max-sm:hidden">
+    <div className="w-full flex bg-muted-foreground/70 h-[40px] p-[1px] max-sm:hidden">
       {modifiedTrip.map((x, i) => (
         <TripLine key={i} trip={x} />
       ))}

@@ -1,4 +1,6 @@
 "use client";
+import { LOADER_OPTIONS } from "@/lib/googleMaps";
+import { useMapStyles } from "@/hooks/useMapStyles";
 
 import {
   GoogleMap,
@@ -25,6 +27,7 @@ const MAP_OPTIONS: google.maps.MapOptions = {
 /* ---------------- Component ---------------- */
 
 export default function AnimatedMarkerMap({ data, index }: Props) {
+  const mapStyles = useMapStyles();
   if (data.length < 2) return null;
 
   const current = data[index];
@@ -42,10 +45,7 @@ export default function AnimatedMarkerMap({ data, index }: Props) {
     []
   );
 
-  const { isLoaded } = useJsApiLoader({
-    id: "google-map-script",
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
-  });
+  const { isLoaded } = useJsApiLoader(LOADER_OPTIONS);
 
   const onLoad = useCallback((map: google.maps.Map) => {
     mapRef.current = map;
@@ -129,7 +129,7 @@ export default function AnimatedMarkerMap({ data, index }: Props) {
       zoom={18}
       center={position}
       onLoad={onLoad}
-      options={MAP_OPTIONS}
+      options={{ ...MAP_OPTIONS, styles: mapStyles }}
     >
       {/* 🛣️ Full Route (GRAY background) */}
       <Polyline

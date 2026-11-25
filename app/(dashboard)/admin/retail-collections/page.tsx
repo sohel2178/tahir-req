@@ -4,7 +4,11 @@ import * as XLSX from "xlsx";
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/common/PageHeader";
+import { StatCard } from "@/components/common/StatCard";
+import { CardField, DataView, type Column } from "@/components/common/DataView";
+import toast from "react-hot-toast";
 import {
   Car,
   CheckCircle,
@@ -16,19 +20,13 @@ import {
   ChevronRight,
   Download,
   Plus,
+  Trash2,
+  Wallet,
 } from "lucide-react";
 
 import { formatMonthlyDate } from "@/lib/utils";
 import PaymentDialog from "@/components/dialog/PaymentDialog";
 import { Payment } from "@/types/payment";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { PaymentAPI } from "@/lib/api";
 import UpdatePaymentDialog from "@/components/dialog/UpdatePaymentDialog";
 import DeletePaymentDialog from "@/components/dialog/DeletePaymentDialog";
@@ -53,13 +51,13 @@ const MonthSelector = ({ date, setDate }: MonthSelectorProps) => {
   };
 
   return (
-    <div className="flex gap-4 items-center">
-      <Button onClick={handlePrevClick} variant="outline">
-        <ChevronLeft className="text-xl sm:text-2xl" />
+    <div className="flex h-10 items-center gap-1 rounded-xl border bg-card p-1 shadow-sm">
+      <Button onClick={handlePrevClick} variant="ghost" size="icon" className="size-8 rounded-lg" aria-label="Previous month">
+        <ChevronLeft className="size-4" />
       </Button>
-      <span className="subtle-regular">{formatMonthlyDate(date)}</span>
-      <Button onClick={handleNextClick} variant="outline">
-        <ChevronRight className="text-xl sm:text-2xl" />
+      <span className="min-w-28 text-center text-sm font-semibold">{formatMonthlyDate(date)}</span>
+      <Button onClick={handleNextClick} variant="ghost" size="icon" className="size-8 rounded-lg" aria-label="Next month">
+        <ChevronRight className="size-4" />
       </Button>
     </div>
   );
@@ -84,7 +82,7 @@ export default function RetailCollectionsPage() {
   const onPlusClick = () => setOpen(true);
   const onDownloadClick = () => {
     if (filteredPayments.length === 0) {
-      alert("No payment data available to download!");
+      toast.error("No payment data available to download");
       return;
     }
 
@@ -150,7 +148,7 @@ export default function RetailCollectionsPage() {
       year,
     });
     setPayments(updatedPayments);
-    setFilteredPayments(payments);
+    setFilteredPayments(updatedPayments);
   };
 
   // Fetch data whenever month/year changes
@@ -184,231 +182,128 @@ export default function RetailCollectionsPage() {
     };
   }, [date]);
 
+  const totalCharge = payments.reduce((sum, p) => sum + (Number(p.service_charge) || 0), 0);
+  const paidCharge = payments
+    .filter((p) => p.payment_status)
+    .reduce((sum, p) => sum + (Number(p.service_charge) || 0), 0);
+  const paidCount = payments.filter((p) => p.payment_status).length;
+
+  const status = (p: Payment) =>
+    p.payment_status ? (
+      <Badge variant="success">Paid</Badge>
+    ) : (
+      <Button
+        size="sm"
+        variant="outline"
+        className="h-7 rounded-full border-destructive/40 px-3 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+        onClick={() => handleDueClick(p)}
+      >
+        Due · collect
+      </Button>
+    );
+
+  const remove = (p: Payment) =>
+    !p.payment_status ? (
+      <Button
+        size="icon"
+        variant="ghost"
+        className="size-8 rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+        onClick={() => handleDeleteClick(p._id)}
+        aria-label="Delete"
+      >
+        <Trash2 className="size-4" />
+      </Button>
+    ) : null;
+
+  const columns: Column<Payment>[] = [
+    {
+      header: "Vehicle",
+      cell: (p) => (
+        <div>
+          <p className="font-semibold">{p.registration_number || "—"}</p>
+          <p className="font-mono text-xs text-muted-foreground">{p.device_id}</p>
+        </div>
+      ),
+    },
+    {
+      header: "Customer",
+      cell: (p) => (
+        <div className="max-w-60">
+          <p className="truncate">{p.customer_email}</p>
+          <p className="font-mono text-xs text-muted-foreground">{p.customer_number}</p>
+        </div>
+      ),
+    },
+    { header: "Charge", cell: (p) => <span className="font-semibold">৳{p.service_charge}</span> },
+    { header: "Status", cell: status },
+    { header: "", className: "text-right", cell: remove },
+  ];
+
   return (
-    <div className="w-full h-full p-4">
-      <Card className="w-full h-full flex flex-col items-center justify-center p-0 gap-0">
-        <div className="w-full flex flex-col xl:flex-row gap-4 bg-gradient-to-r from-amber-50 to-yellow-50 p-4 rounded-xl shadow-sm border border-yellow-100">
-          {/* 🚗 Summary Cards Section */}
-          <div className="flex-1 grid grid-cols-2 md:grid-cols-3 gap-4">
-            {/* Total Vehicles */}
-            <div className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-              <div className="p-2 bg-blue-100 rounded-full">
-                <Car className="text-blue-600 w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-600">Total Vehicles</p>
-                <h1 className="text-xl font-bold text-gray-800">
-                  {payments.length}
-                </h1>
-              </div>
-            </div>
+    <div className="space-y-5">
+      <PageHeader
+        section="Billing"
+        icon={Wallet}
+        title="Retail Collections"
+        description="Monthly service charge collection"
+        actions={<MonthSelector date={date} setDate={setDate} />}
+      />
 
-            {/* Paid Vehicles */}
-            <div className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-              <div className="p-2 bg-green-100 rounded-full">
-                <CheckCircle className="text-green-600 w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-600">Paid Vehicles</p>
-                <h1 className="text-xl font-bold text-green-700">
-                  {payments.filter((p) => p.payment_status).length}
-                </h1>
-              </div>
-            </div>
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
+        <StatCard title="Total vehicles" value={payments.length} icon={Car} />
+        <StatCard title="Paid vehicles" value={paidCount} icon={CheckCircle} tone="success" />
+        <StatCard title="Due vehicles" value={payments.length - paidCount} icon={Clock} tone="destructive" />
+        <StatCard title="Total" value={totalCharge.toLocaleString()} subtitle="BDT" icon={CreditCard} tone="warning" />
+        <StatCard title="Collected" value={paidCharge.toLocaleString()} subtitle="BDT" icon={DollarSign} tone="success" />
+        <StatCard title="Outstanding" value={(totalCharge - paidCharge).toLocaleString()} subtitle="BDT" icon={AlertCircle} tone="destructive" />
+      </div>
 
-            {/* Due Vehicles */}
-            <div className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-              <div className="p-2 bg-red-100 rounded-full">
-                <Clock className="text-red-600 w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-600">Due Vehicles</p>
-                <h1 className="text-xl font-bold text-red-700">
-                  {payments.filter((p) => !p.payment_status).length}
-                </h1>
-              </div>
-            </div>
-
-            {/* 💰 Collections Calculations */}
-            {(() => {
-              const total = payments.reduce(
-                (sum, p) => sum + (Number(p.service_charge) || 0),
-                0
-              );
-              const paid = payments
-                .filter((p) => p.payment_status)
-                .reduce((sum, p) => sum + (Number(p.service_charge) || 0), 0);
-              const due = total - paid;
-
-              return (
-                <>
-                  {/* Total Collections */}
-                  <div className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div className="p-2 bg-amber-100 rounded-full">
-                      <CreditCard className="text-amber-600 w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600">Total Collections</p>
-                      <h1 className="text-xl font-bold text-gray-800">
-                        {total.toLocaleString()}
-                      </h1>
-                    </div>
-                  </div>
-
-                  {/* Paid Collections */}
-                  <div className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div className="p-2 bg-green-100 rounded-full">
-                      <DollarSign className="text-green-600 w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600">Paid Collections</p>
-                      <h1 className="text-xl font-bold text-green-700">
-                        {paid.toLocaleString()}
-                      </h1>
-                    </div>
-                  </div>
-
-                  {/* Due Collections */}
-                  <div className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div className="p-2 bg-red-100 rounded-full">
-                      <AlertCircle className="text-red-600 w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600">Due Collections</p>
-                      <h1 className="text-xl font-bold text-red-700">
-                        {due.toLocaleString()}
-                      </h1>
-                    </div>
-                  </div>
-                </>
-              );
-            })()}
-          </div>
-
-          {/* 🔍 Search + Controls Section */}
-          <div className="flex flex-col justify-between gap-4 xl:w-[500px]">
-            <div className="flex justify-end">
-              <ClientSearch
-                callback={setFilteredPayments}
-                data={payments}
-                fields={[
-                  "device_id",
-                  "registration_number",
-                  "customer_email",
-                  "customer_number",
-                ]}
-                imgSrc="/icons/search.svg"
-                placeholder="Search by Email, Phone, or Device ID..."
-                otherClasses="w-full sm:w-[300px] lg:w-[400px]"
-              />
-            </div>
-
-            <div className="flex justify-between items-center mx-6">
-              <Button onClick={onPlusClick} variant="outline">
-                <Plus className="text-xl sm:text-2xl" />
-              </Button>
-              <MonthSelector date={date} setDate={setDate} />
-              <Button onClick={onDownloadClick} variant="outline">
-                <Download className="text-xl sm:text-2xl" />
-              </Button>
-            </div>
-          </div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <ClientSearch
+          callback={setFilteredPayments}
+          data={payments}
+          fields={["device_id", "registration_number", "customer_email", "customer_number"]}
+          placeholder="Search email, phone or device…"
+          otherClasses="!h-10 w-full sm:max-w-sm"
+        />
+        <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
+          <Button onClick={onDownloadClick} variant="outline" className="h-10 rounded-xl">
+            <Download className="size-4" /> Export
+          </Button>
+          <Button onClick={onPlusClick} className="h-10 rounded-xl">
+            <Plus className="size-4" /> Add payment
+          </Button>
         </div>
+      </div>
 
-        {/* Table Section */}
-
-        <div className="w-full flex-1 min-h-0 bg-blue-50 p-4 flex flex-col">
-          {loading ? (
-            <p className="text-center text-gray-500">Loading...</p>
-          ) : payments.length === 0 ? (
-            <p className="text-center text-gray-500">No payments found.</p>
-          ) : (
-            <div className="flex-1 bg-white rounded-md border flex flex-col overflow-hidden">
-              {/* ✅ Scrollable wrapper */}
-              <div className="flex-1 overflow-y-auto">
-                <table className="w-full border-collapse text-sm">
-                  {/* ✅ Sticky Header */}
-                  <thead className="bg-white sticky top-0 z-20 shadow-sm border-b border-gray-200">
-                    <tr>
-                      <th className="px-3 py-2 text-left whitespace-nowrap">
-                        Device ID
-                      </th>
-                      <th className="px-3 py-2 text-left whitespace-nowrap">
-                        Registration
-                      </th>
-                      <th className="px-3 py-2 text-left whitespace-nowrap">
-                        Email
-                      </th>
-                      <th className="px-3 py-2 text-left whitespace-nowrap">
-                        Phone
-                      </th>
-                      <th className="px-3 py-2 text-left whitespace-nowrap">
-                        Charge
-                      </th>
-                      <th className="px-3 py-2 text-center whitespace-nowrap">
-                        Status
-                      </th>
-                      <th className="px-3 py-2 text-center whitespace-nowrap">
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {filteredPayments.map((p) => (
-                      <tr
-                        key={p._id}
-                        className="hover:bg-gray-50 border-b border-gray-100"
-                      >
-                        <td className="px-3 py-2 font-mono">{p.device_id}</td>
-                        <td className="px-3 py-2">{p.registration_number}</td>
-                        <td className="px-3 py-2 truncate max-w-[220px]">
-                          {p.customer_email}
-                        </td>
-                        <td className="px-3 py-2 font-mono">
-                          {p.customer_number}
-                        </td>
-                        <td className="px-3 py-2">{p.service_charge}</td>
-
-                        {/* Status Column */}
-                        <td className="px-3 py-2 text-center">
-                          {p.payment_status ? (
-                            <span className="text-green-600 font-semibold">
-                              Paid
-                            </span>
-                          ) : (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="text-red-600 border-red-400 hover:bg-red-50 hover:text-red-700"
-                              onClick={() => handleDueClick(p)}
-                            >
-                              Due
-                            </Button>
-                          )}
-                        </td>
-
-                        {/* Delete only visible if payment_status = false */}
-                        <td className="px-3 py-2 text-center">
-                          {!p.payment_status && (
-                            <Button
-                              size="icon"
-                              variant="ghost"
-                              onClick={() => handleDeleteClick(p._id)}
-                            >
-                              🗑️
-                            </Button>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+      <DataView
+        rows={filteredPayments}
+        columns={columns}
+        rowKey={(p) => p._id}
+        loading={loading}
+        emptyIcon={Wallet}
+        emptyTitle="No payments found"
+        emptyDescription="Nothing recorded for this month yet."
+        mobileCard={(p) => (
+          <>
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{p.registration_number || "—"}</p>
+                <p className="font-mono text-xs text-muted-foreground">{p.device_id}</p>
               </div>
+              <span className="text-lg font-bold">৳{p.service_charge}</span>
             </div>
-          )}
-        </div>
-      </Card>
+            <div className="mt-3 space-y-1.5 border-t pt-3">
+              <CardField label="Email">{p.customer_email || "—"}</CardField>
+              <CardField label="Phone">{p.customer_number || "—"}</CardField>
+            </div>
+            <div className="mt-3 flex items-center justify-between">
+              {status(p)}
+              {remove(p)}
+            </div>
+          </>
+        )}
+      />
 
       {/* 💰 Payment Dialog */}
       <PaymentDialog

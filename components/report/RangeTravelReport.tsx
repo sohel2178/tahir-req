@@ -99,8 +99,8 @@ function RangeTravelReport({ device }: { device: Device }) {
       </div>
 
       {/* Distance Display */}
-      <div className="absolute top-5 -translate-x-1/2 flex items-center bg-white/90 backdrop-blur-md px-3 py-2 rounded-md gap-4 shadow-lg left-1/2">
-        <p className="text-base font-semibold text-gray-900">
+      <div className="absolute top-5 -translate-x-1/2 flex items-center bg-card/90 backdrop-blur-md px-3 py-2 rounded-md gap-4 shadow-lg left-1/2">
+        <p className="text-base font-semibold text-foreground">
           {rangeData.distance ? (rangeData.distance / 1000).toFixed(2) : "0.00"}{" "}
           KM
         </p>

@@ -145,7 +145,7 @@ export default function EditDeviceDialog({
               {...register("registration_number")}
             />
             {errors.registration_number && (
-              <p className="text-red-500 text-sm">
+              <p className="text-destructive text-sm">
                 {errors.registration_number.message}
               </p>
             )}

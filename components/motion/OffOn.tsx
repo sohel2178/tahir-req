@@ -13,11 +13,11 @@ function OffOn({ state }: Props) {
       className={cn(
         "flex items-center w-10 h-6 p-1 rounded-full",
         state === "ON"
-          ? "bg-green-400 justify-end"
-          : "bg-gray-300 justify-start"
+          ? "bg-success justify-end"
+          : "bg-muted-foreground/30 justify-start"
       )}
     >
-      <div className="size-4 rounded-full bg-white"></div>
+      <div className="size-4 rounded-full bg-card"></div>
     </div>
   );
 }

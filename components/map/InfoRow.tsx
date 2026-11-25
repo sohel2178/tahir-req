@@ -9,10 +9,10 @@ export default function InfoRow({
 }) {
   return (
     <div className="flex justify-between items-center text-sm">
-      <span className="text-gray-600">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <span
         className={
-          success ? "text-green-600 font-semibold" : "text-gray-900 font-medium"
+          success ? "text-success font-semibold" : "text-foreground font-medium"
         }
       >
         {value}

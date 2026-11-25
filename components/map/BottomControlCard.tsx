@@ -63,9 +63,9 @@ export default function BottomInfoBar({
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="fixed bottom-0 left-0 right-0 z-50
-                 bg-white/90 backdrop-blur-xl
+                 bg-card/90 backdrop-blur-xl
                  border-t shadow-[0_-8px_30px_rgba(0,0,0,0.08)]
-                 px-4 py-4"
+                 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
     >
       {/* 🔹 PROGRESS */}
       <motion.div layout>

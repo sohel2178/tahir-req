@@ -3,22 +3,20 @@
 import { useEffect, useState } from "react";
 import { CommandAPI } from "@/lib/api";
 import { Command } from "@/types/command";
+import toast from "react-hot-toast";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Plus, Search, Send, TerminalSquare, Wand2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/common/PageHeader";
+import { EmptyState } from "@/components/common/EmptyState";
+import { CardField, DataView, type Column } from "@/components/common/DataView";
 
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -94,7 +92,7 @@ export default function AdminCommands() {
 
   const handleCreateCommand = async () => {
     if (!isValidIMEI(imei)) {
-      alert("Invalid IMEI");
+      toast.error("Invalid IMEI");
       return;
     }
 
@@ -129,7 +127,7 @@ export default function AdminCommands() {
 
   const generateCommands = async () => {
     if (!isValidIMEI(imei)) {
-      alert("Invalid IMEI");
+      toast.error("Invalid IMEI");
       return;
     }
 
@@ -156,116 +154,135 @@ export default function AdminCommands() {
     return () => clearInterval(interval);
   }, [imei]);
 
+  const valid = isValidIMEI(imei);
+
+  const columns: Column<Command>[] = [
+    { header: "Device ID", cell: (c) => <span className="font-mono text-xs">{c.device_id}</span> },
+    {
+      header: "Command",
+      cell: (c) => (
+        <code className="rounded-md bg-muted px-2 py-1 font-mono text-xs">{c.power}</code>
+      ),
+    },
+    { header: "Type", cell: (c) => <Badge variant="soft">{c.command_type}</Badge> },
+    {
+      header: "Center number",
+      cell: (c) => <span className="text-muted-foreground">{c.center_number || "—"}</span>,
+    },
+  ];
+
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <Card>
-        <CardHeader>
-          <CardTitle>Device Commands</CardTitle>
-        </CardHeader>
+    <div className="space-y-5">
+      <PageHeader
+        section="Workspace"
+        icon={TerminalSquare}
+        title="Device Commands"
+        description="Queue SMS/GPRS commands for a tracker · auto-refreshes every 10s"
+      />
 
-        <CardContent>
-          {/* IMEI Input */}
-          <div className="flex gap-3 mb-6">
-            <Input
-              placeholder="Enter Device IMEI"
-              value={imei}
-              onChange={(e) => setImei(e.target.value)}
-              className="max-w-xs"
-            />
+      {/* Toolbar */}
+      <div className="flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-sm sm:flex-row sm:items-center">
+        <div className="relative flex-1 sm:max-w-xs">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            inputMode="numeric"
+            placeholder="Enter device IMEI"
+            value={imei}
+            onChange={(e) => setImei(e.target.value.trim())}
+            className="h-10 rounded-xl pl-9 font-mono"
+          />
+        </div>
 
-            <Button
-              onClick={generateCommands}
-              disabled={!isValidIMEI(imei) || loading}
-            >
-              {loading ? "Generating..." : "Generate Basic Commands"}
-            </Button>
+        <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
+          <Button
+            variant="outline"
+            className="h-10 rounded-xl"
+            onClick={generateCommands}
+            disabled={!valid || loading}
+          >
+            <Wand2 className="size-4" />
+            {loading ? "Generating…" : "Generate basic"}
+          </Button>
 
-            {/* 🔥 Create Command Button */}
-            <Dialog open={open} onOpenChange={setOpen}>
-              <DialogTrigger asChild>
-                <Button variant="secondary">+ Create Command</Button>
-              </DialogTrigger>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button className="h-10 rounded-xl" disabled={!valid}>
+                <Plus className="size-4" /> New command
+              </Button>
+            </DialogTrigger>
 
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Create New Command</DialogTitle>
-                </DialogHeader>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Create command</DialogTitle>
+                <DialogDescription className="font-mono text-xs">{imei}</DialogDescription>
+              </DialogHeader>
 
-                <div className="space-y-4 relative">
-                  <Input
-                    placeholder="Command (e.g. RELAY,0#)"
-                    value={newCommand.command}
-                    onChange={(e) => handleInputChange(e.target.value)}
-                    onFocus={() => setShowDropdown(true)}
-                    onBlur={() => setTimeout(() => setShowDropdown(false), 150)}
-                  />
+              <div className="relative space-y-4">
+                <Input
+                  placeholder="Command (e.g. RELAY,0#)"
+                  value={newCommand.command}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  onFocus={() => setShowDropdown(true)}
+                  onBlur={() => setTimeout(() => setShowDropdown(false), 150)}
+                  className="h-11 font-mono"
+                />
 
-                  {/* 🔽 Dropdown */}
-                  {showDropdown && filteredCommands.length > 0 && (
-                    <div className="absolute w-full bg-white border rounded-md shadow-md max-h-40 overflow-y-auto z-50">
-                      {filteredCommands.map((cmd, index) => (
-                        <div
-                          key={index}
-                          className="px-3 py-2 cursor-pointer hover:bg-gray-100 text-sm font-mono"
-                          onClick={() => {
-                            setNewCommand({ command: cmd });
-                            setShowDropdown(false);
-                          }}
-                        >
-                          {cmd}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <Button onClick={handleCreateCommand} className="w-full">
-                    Create Command 🚀
-                  </Button>
-                </div>
-              </DialogContent>
-            </Dialog>
-          </div>
-
-          {/* Table */}
-          <div className="border rounded-lg">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Device ID</TableHead>
-                  <TableHead>Command</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Center Number</TableHead>
-                </TableRow>
-              </TableHeader>
-
-              <TableBody>
-                {commands.length === 0 && (
-                  <TableRow>
-                    <TableCell
-                      colSpan={4}
-                      className="text-center text-muted-foreground py-6"
-                    >
-                      No commands found
-                    </TableCell>
-                  </TableRow>
+                {showDropdown && filteredCommands.length > 0 && (
+                  <div className="absolute top-12 z-50 max-h-48 w-full overflow-y-auto rounded-xl border bg-popover p-1 shadow-lg">
+                    {filteredCommands.map((cmd, index) => (
+                      <button
+                        type="button"
+                        key={index}
+                        className="block w-full rounded-lg px-3 py-2 text-left font-mono text-sm hover:bg-accent"
+                        onClick={() => {
+                          setNewCommand({ command: cmd });
+                          setShowDropdown(false);
+                        }}
+                      >
+                        {cmd}
+                      </button>
+                    ))}
+                  </div>
                 )}
 
-                {commands.map((cmd) => (
-                  <TableRow key={cmd._id}>
-                    <TableCell className="font-mono">{cmd.device_id}</TableCell>
+                <Button
+                  onClick={handleCreateCommand}
+                  className="h-11 w-full rounded-xl"
+                  disabled={!newCommand.command}
+                >
+                  <Send className="size-4" /> Send command
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
 
-                    <TableCell className="font-mono">{cmd.power}</TableCell>
-
-                    <TableCell>{cmd.command_type}</TableCell>
-
-                    <TableCell>{cmd.center_number}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </CardContent>
-      </Card>
+      {!valid ? (
+        <EmptyState
+          icon={TerminalSquare}
+          title="Search a device"
+          description="Enter a valid IMEI to view and send commands."
+        />
+      ) : (
+        <DataView
+          rows={commands}
+          columns={columns}
+          rowKey={(c) => c._id}
+          emptyIcon={TerminalSquare}
+          emptyTitle="No commands found"
+          mobileCard={(c) => (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <code className="rounded-md bg-muted px-2 py-1 font-mono text-xs">{c.power}</code>
+                <Badge variant="soft">{c.command_type}</Badge>
+              </div>
+              <CardField label="Device">{c.device_id}</CardField>
+              <CardField label="Center number">{c.center_number || "—"}</CardField>
+            </div>
+          )}
+        />
+      )}
     </div>
   );
 }

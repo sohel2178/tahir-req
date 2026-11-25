@@ -393,3 +393,23 @@ export const PaymentAPI = {
     await api.delete(`/retail_collections/${id}`);
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* v2: live tracking (role-scoped device list with current geo)        */
+/* ------------------------------------------------------------------ */
+import type { ApiDevice as LiveDevice } from "@/components/live/types";
+
+export const LiveAPI = {
+  list: async (search = "", limit = 200): Promise<LiveDevice[]> => {
+    const res = await api.get("/v2/devices/live", { params: { search, limit } });
+    return res.data?.data ?? [];
+  },
+  get: async (idOrImei: string): Promise<LiveDevice | null> => {
+    try {
+      const res = await api.get(`/v2/devices/live/${encodeURIComponent(idOrImei)}`);
+      return res.data?.data ?? null;
+    } catch {
+      return null;
+    }
+  },
+};

@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-12 text-gray-800 leading-relaxed">
+    <main className="max-w-3xl mx-auto px-6 py-12 text-foreground leading-relaxed">
       <h1 className="text-3xl font-bold mb-6 text-center">
         Privacy Policy - Sultan Tracker
       </h1>
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
         .
       </p>
 
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-muted-foreground">
         Last updated:{" "}
         {new Date().toLocaleDateString("en-BD", {
           year: "numeric",
