@@ -6,5 +6,5 @@ export default async function LegacyReportRedirect({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  redirect(`/user/reports/playback?vehicle=${encodeURIComponent(id)}`);
+  redirect(`/user/playback?vehicle=${encodeURIComponent(id)}`);
 }

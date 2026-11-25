@@ -111,7 +111,7 @@ export function DevicesView({ role }: { role: "admin" | "manager" }) {
       {REPORTS.map((r) => (
         <DropdownMenuItem
           key={r.slug}
-          onClick={() => router.push(`/${role}/reports/${r.slug}?vehicle=${encodeURIComponent(d.id)}`)}
+          onClick={() => router.push(`/${role}/${r.slug === "playback" ? "playback" : `reports/${r.slug}`}?vehicle=${encodeURIComponent(d.id)}`)}
         >
           <FileBarChart className="size-4" /> {r.label}
         </DropdownMenuItem>

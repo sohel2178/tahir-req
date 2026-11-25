@@ -70,7 +70,7 @@ const MAP_ID_DASHBOARD =
 const MAP_ID_PASTEL =
   process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID_PASTEL || MAP_ID;
 
-const MAP_STYLES: Record<MapStyle, GoogleMapStyle> = {
+export const MAP_STYLES: Record<MapStyle, GoogleMapStyle> = {
   dashboard: { mapTypeId: "roadmap", mapId: MAP_ID_DASHBOARD },
   street: { mapTypeId: "roadmap", mapId: MAP_ID },
   pastel: { mapTypeId: "roadmap", mapId: MAP_ID_PASTEL },

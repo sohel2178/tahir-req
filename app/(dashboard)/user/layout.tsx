@@ -24,7 +24,7 @@ export default function UserLayout({ children }: { children: ReactNode }) {
             {children}
           </div>
         ) : (
-          <AppShell role="user" showBottomNav fullBleed={isLive}>
+          <AppShell role="user" fullBleed={isLive}>
             {!isLive && <NotificationPrompt />}
             {children}
           </AppShell>

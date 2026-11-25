@@ -4,19 +4,17 @@ import { useCallback, useState, type ReactNode } from "react";
 
 import { AppHeader } from "./AppHeader";
 import { AppSidebar } from "./AppSidebar";
-import { BottomNav } from "./BottomNav";
 import type { Role } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 type Props = {
   role: Role;
   children: ReactNode;
-  showBottomNav?: boolean;
   /** render children edge-to-edge (maps, full-screen pages) */
   fullBleed?: boolean;
 };
 
-export function AppShell({ role, children, showBottomNav, fullBleed }: Props) {
+export function AppShell({ role, children, fullBleed }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const close = useCallback(() => setMobileOpen(false), []);
 
@@ -31,21 +29,18 @@ export function AppShell({ role, children, showBottomNav, fullBleed }: Props) {
           className={cn(
             "relative min-h-0 flex-1 overflow-x-hidden",
             fullBleed ? "overflow-hidden" : "scrollbar-thin overflow-y-auto",
-            showBottomNav &&
-              "max-md:pb-[calc(4rem+env(safe-area-inset-bottom))]",
           )}
         >
           {fullBleed ? (
             children
           ) : (
-            <div className="mx-auto w-full max-w-[1600px] px-3 py-4 sm:px-4 sm:py-5 md:p-6 lg:p-8">
+            <div className="mx-auto w-full max-w-[1600px] px-3 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-5 md:p-6 lg:p-8">
               {children}
             </div>
           )}
         </main>
       </div>
 
-      {showBottomNav && <BottomNav />}
     </div>
   );
 }

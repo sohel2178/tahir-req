@@ -53,7 +53,6 @@ export const REPORTS: { slug: string; label: string; icon: LucideIcon }[] = [
   { slug: "overview", label: "Overview", icon: FileBarChart },
   { slug: "trips", label: "Trip Report", icon: Route },
   { slug: "history", label: "Vehicle History", icon: MapPin },
-  { slug: "playback", label: "Playback", icon: CirclePlay },
   { slug: "daily", label: "Daily Trip", icon: CalendarDays },
   { slug: "monthly", label: "Monthly Report", icon: CalendarRange },
   { slug: "mileage", label: "Mileage", icon: Activity },
@@ -84,6 +83,7 @@ export const NAV: Record<Role, NavGroup[]> = {
       title: "Workspace",
       items: [
         { label: "Live Tracking", icon: MapPin, href: "/admin/live" },
+        { label: "Playback History", icon: CirclePlay, href: "/admin/playback" },
         { label: "Users", icon: Users, href: "/admin/users" },
         { label: "Devices", icon: Smartphone, href: "/admin/devices" },
         { label: "Unassigned", icon: UserMinus, href: "/admin/unassign" },
@@ -127,6 +127,7 @@ export const NAV: Record<Role, NavGroup[]> = {
       title: "Workspace",
       items: [
         { label: "Live Tracking", icon: MapPin, href: "/manager/live" },
+        { label: "Playback History", icon: CirclePlay, href: "/manager/playback" },
         { label: "Users", icon: Users, href: "/manager/users" },
         { label: "Devices", icon: Smartphone, href: "/manager/devices" },
         { label: "Alerts", icon: AlarmClock, href: "/manager/alerts" },
@@ -140,6 +141,7 @@ export const NAV: Record<Role, NavGroup[]> = {
       items: [
         { label: "My Vehicles", icon: Home, href: "/user", exact: true },
         { label: "Live Tracking", icon: MapPin, href: "/user/live" },
+        { label: "Playback History", icon: CirclePlay, href: "/user/playback" },
         { label: "Alerts", icon: AlertTriangle, href: "/user/alerts" },
         { label: "Notifications", icon: Bell, href: "/user/notifications" },
       ],
@@ -151,15 +153,6 @@ export const NAV: Record<Role, NavGroup[]> = {
     },
   ],
 };
-
-/** Bottom tab bar items (user role, mobile). */
-export const USER_TABS: NavItem[] = [
-  { href: "/user", label: "Vehicles", icon: Home, exact: true },
-  { href: "/user/live", label: "Live", icon: MapPin },
-  { href: "/user/alerts", label: "Alerts", icon: AlertTriangle },
-  { href: "/user/reports", label: "Reports", icon: FileBarChart },
-  { href: "/user/settings", label: "Settings", icon: Settings },
-];
 
 export const ROLE_LABEL: Record<Role, string> = {
   admin: "Administrator",
