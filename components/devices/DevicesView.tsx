@@ -144,7 +144,14 @@ export function DevicesView({ role }: { role: "admin" | "manager" }) {
     },
     {
       header: "SIM",
-      cell: (d) => <span className="text-muted-foreground">{d.device_sim_number || "—"}</span>,
+      cell: (d) => (
+        <div className="min-w-0">
+          <p className="text-sm">{d.device_sim_number || "—"}</p>
+          {d.center_number && (
+            <p className="text-xs text-muted-foreground">Center: {d.center_number}</p>
+          )}
+        </div>
+      ),
     },
     { header: "Assigned to", cell: assigned },
     { header: "Status", cell: (d) => <DeviceStatus geo={d.geo} /> },
@@ -216,6 +223,7 @@ export function DevicesView({ role }: { role: "admin" | "manager" }) {
             <div className="mt-3 space-y-1.5 border-t pt-3">
               <CardField label="Model">{d.device_model || "—"}</CardField>
               <CardField label="SIM">{d.device_sim_number || "—"}</CardField>
+              <CardField label="Center">{d.center_number || "—"}</CardField>
               <CardField label="Assigned">{assigned(d)}</CardField>
               <CardField label="Status">
                 <DeviceStatus geo={d.geo} />
