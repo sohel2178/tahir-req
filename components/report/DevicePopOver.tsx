@@ -59,7 +59,7 @@ const RecyclerView: React.FC<RecyclerViewProps> = ({
               }}
               className="flex w-full p-1 bg-card"
             >
-              <Link
+              <Link prefetch={false}
                 href={pathname.replace(selectedDevice.id!, item.id!)}
                 className="w-full"
               >

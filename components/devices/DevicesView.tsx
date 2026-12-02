@@ -163,7 +163,7 @@ export function DevicesView({ role }: { role: "admin" | "manager" }) {
         <div className="flex items-center justify-end gap-1">
           {d.geo && (
             <Button variant="ghost" size="icon" className="size-8 rounded-lg" asChild>
-              <Link href={`/${role}/live?vehicleId=${d.id}`} aria-label="Live tracking">
+              <Link prefetch={false} href={`/${role}/live?vehicleId=${d.id}`} aria-label="Live tracking">
                 <MapPin className="size-4 text-primary" />
               </Link>
             </Button>
@@ -212,7 +212,7 @@ export function DevicesView({ role }: { role: "admin" | "manager" }) {
               <div className="flex items-center">
                 {d.geo && (
                   <Button variant="ghost" size="icon" className="size-8 rounded-lg" asChild>
-                    <Link href={`/${role}/live?vehicleId=${d.id}`} aria-label="Live tracking">
+                    <Link prefetch={false} href={`/${role}/live?vehicleId=${d.id}`} aria-label="Live tracking">
                       <MapPin className="size-4 text-primary" />
                     </Link>
                   </Button>

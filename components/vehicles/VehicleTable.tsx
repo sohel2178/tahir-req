@@ -112,7 +112,7 @@ export function VehicleTable({ devices }: { devices: ApiDevice[] }) {
                     <td className={cn(TD, "text-right")} onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-1">
                         <Button asChild size="sm" className="h-8 rounded-lg px-3 text-xs">
-                          <Link href={`/user/live?vehicleId=${encodeURIComponent(d.id)}`}>
+                          <Link prefetch={false} href={`/user/live?vehicleId=${encodeURIComponent(d.id)}`}>
                             <Navigation className="size-3.5" /> Live
                           </Link>
                         </Button>

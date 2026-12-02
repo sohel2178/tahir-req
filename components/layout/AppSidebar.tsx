@@ -138,7 +138,7 @@ export function AppSidebar({ role, mobileOpen, onMobileClose }: Props) {
               </p>
               <ThemeSegmented className="mb-1" />
               {settingsHref && (
-                <Link
+                <Link prefetch={false}
                   href={settingsHref}
                   className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-accent"
                 >
@@ -206,7 +206,7 @@ function NavSection({
           const active = isNavActive(pathname, item);
           const Icon = item.icon;
           return (
-            <Link
+            <Link prefetch={false}
               key={item.href}
               href={item.href}
               className={cn(
@@ -305,7 +305,7 @@ function CollapsibleSection({
               const active = isNavActive(pathname, item);
               const ItemIcon = item.icon;
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.href}
                   href={item.href}
                   className={cn(

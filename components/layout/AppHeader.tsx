@@ -52,7 +52,7 @@ export function AppHeader({ role, onMenuClick }: Props) {
 
   const bell = notificationsHref ? (
     <Button variant="ghost" size="icon" className="relative size-9 rounded-xl" asChild>
-      <Link href={notificationsHref} aria-label="Notifications">
+      <Link prefetch={false} href={notificationsHref} aria-label="Notifications">
         <Bell className="size-4.5" />
       </Link>
     </Button>
@@ -69,7 +69,7 @@ export function AppHeader({ role, onMenuClick }: Props) {
         <DropdownMenuSeparator />
         {role === "user" && (
           <DropdownMenuItem asChild>
-            <Link href="/user/settings">
+            <Link prefetch={false} href="/user/settings">
               <Settings className="size-4" /> Settings
             </Link>
           </DropdownMenuItem>

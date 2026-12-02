@@ -127,7 +127,7 @@ export function VehicleDetails({
       {showActions && (
         <div className="space-y-2">
           <Button asChild className="h-11 w-full rounded-xl font-semibold">
-            <Link href={`/user/live?vehicleId=${encodeURIComponent(device.id)}`}>
+            <Link prefetch={false} href={`/user/live?vehicleId=${encodeURIComponent(device.id)}`}>
               <Navigation className="size-4" /> Live track
             </Link>
           </Button>
@@ -136,7 +136,7 @@ export function VehicleDetails({
               .filter((r) => r.name !== "Live Tracking")
               .map((r) => (
                 <Button key={r.name} asChild variant="outline" className="h-10 rounded-xl text-xs">
-                  <Link href={r.href(device.id)}>{r.name}</Link>
+                  <Link prefetch={false} href={r.href(device.id)}>{r.name}</Link>
                 </Button>
               ))}
           </div>
