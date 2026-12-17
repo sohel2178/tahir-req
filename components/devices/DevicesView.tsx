@@ -28,6 +28,7 @@ import UnassignDeviceDialog from "@/components/devices/UnAssignDeviceDialog";
 import DeviceStatus from "@/components/devices/DeviceStatus";
 import { DeviceAPI } from "@/lib/api";
 import { getUserEmail } from "@/lib/utils";
+import { isLowTier } from "@/lib/tier";
 import { Device } from "@/types/device";
 
 const REPORTS = [
@@ -108,7 +109,7 @@ export function DevicesView({ role }: { role: "admin" | "manager" }) {
         <MapPin className="size-4" /> Live tracking
       </DropdownMenuItem>
       <DropdownMenuSeparator />
-      {REPORTS.map((r) => (
+      {REPORTS.filter((r) => r.slug !== "monthly" || !isLowTier(d)).map((r) => (
         <DropdownMenuItem
           key={r.slug}
           onClick={() => router.push(`/${role}/${r.slug === "playback" ? "playback" : `reports/${r.slug}`}?vehicle=${encodeURIComponent(d.id)}`)}

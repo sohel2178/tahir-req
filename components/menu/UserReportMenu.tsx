@@ -10,9 +10,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { userDeviceRoutes } from "@/lib/routes";
+import { routesForDevice } from "@/lib/routes";
 
-export default function ReportsMenu({ deviceId }: { deviceId: string }) {
+export default function ReportsMenu({
+  deviceId,
+  serviceCharge,
+}: {
+  deviceId: string;
+  serviceCharge?: number;
+}) {
   const router = useRouter();
 
   return (
@@ -23,7 +29,7 @@ export default function ReportsMenu({ deviceId }: { deviceId: string }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48 rounded-xl">
-        {userDeviceRoutes.map((route) => (
+        {routesForDevice({ service_charge: serviceCharge }).map((route) => (
           <DropdownMenuItem key={route.name} onClick={() => router.push(route.href(deviceId))}>
             {route.name}
           </DropdownMenuItem>

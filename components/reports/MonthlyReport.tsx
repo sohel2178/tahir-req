@@ -1,7 +1,7 @@
 "use client";
 import { useInitialVehicle } from "@/lib/reports-v2/useInitialVehicle";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   CalendarDays,
@@ -22,6 +22,7 @@ import {
 } from "@/lib/reports-v2/api";
 
 import { getDevices, type ApiDevice } from "@/lib/reports-v2/devices";
+import { isLowTier, MONTHLY_NOT_AVAILABLE_MSG } from "@/lib/tier";
 
 import { useAuthStore } from "@/lib/reports-v2/auth";
 
@@ -232,6 +233,10 @@ export default function VehicleWiseMonthlyReportPage() {
 
   const [selectedDeviceId, setSelectedDeviceId] = useState("");
   useInitialVehicle(setSelectedDeviceId);
+  const selectedDeviceIdRef = useRef(selectedDeviceId);
+  useEffect(() => {
+    selectedDeviceIdRef.current = selectedDeviceId;
+  }, [selectedDeviceId]);
 
   const [selectedYear, setSelectedYear] = useState(CURRENT_YEAR);
   const [selectedMonth, setSelectedMonth] = useState(CURRENT_MONTH);
@@ -275,9 +280,20 @@ export default function VehicleWiseMonthlyReportPage() {
           limit: trimmedSearch ? 20 : 50,
         });
 
-        const loadedDevices = response.data ?? [];
+        const allDevices = response.data ?? [];
+        const loadedDevices = allDevices.filter((device) => !isLowTier(device));
 
         setDevices(loadedDevices);
+
+        // A low-tier vehicle opened via ?vehicle= is dropped from the list: say why.
+        const requested = selectedDeviceIdRef.current;
+        if (
+          requested &&
+          !loadedDevices.some((device) => device.id === requested) &&
+          allDevices.some((device) => device.id === requested)
+        ) {
+          setError(MONTHLY_NOT_AVAILABLE_MSG);
+        }
 
         setSelectedDeviceId((current) => {
           if (

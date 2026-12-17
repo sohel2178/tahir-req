@@ -116,7 +116,7 @@ export function VehicleTable({ devices }: { devices: ApiDevice[] }) {
                             <Navigation className="size-3.5" /> Live
                           </Link>
                         </Button>
-                        <UserReportMenu deviceId={d.id} />
+                        <UserReportMenu deviceId={d.id} serviceCharge={d.service_charge} />
                         <button
                           type="button"
                           onClick={() => setOpenId(open ? null : d.id)}

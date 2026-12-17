@@ -1,3 +1,5 @@
+import { isLowTier } from "@/lib/tier";
+
 /** Per-device shortcuts shown in the user's vehicle menu. */
 export const userDeviceRoutes = [
   { name: "Live Tracking", href: (id: string) => `/user/live?vehicleId=${encodeURIComponent(id)}` },
@@ -7,3 +9,10 @@ export const userDeviceRoutes = [
   { name: "Daily Trip", href: (id: string) => `/user/reports/daily?vehicle=${encodeURIComponent(id)}` },
   { name: "Monthly Report", href: (id: string) => `/user/reports/monthly?vehicle=${encodeURIComponent(id)}` },
 ];
+
+/** userDeviceRoutes without the ones this vehicle's package doesn't include. */
+export function routesForDevice(device: { service_charge?: number | null }) {
+  return isLowTier(device)
+    ? userDeviceRoutes.filter((r) => r.name !== "Monthly Report")
+    : userDeviceRoutes;
+}

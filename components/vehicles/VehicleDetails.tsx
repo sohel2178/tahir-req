@@ -7,7 +7,7 @@ import { MapPin, Navigation, Phone, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SignalStrength } from "@/components/users/SignalStrength";
 import { reverseGeocode } from "@/lib/reverseGeocode";
-import { userDeviceRoutes } from "@/lib/routes";
+import { routesForDevice } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import type { ApiDevice } from "@/components/live/types";
 import { OnOffDot, odometerKm } from "./VehicleBits";
@@ -132,7 +132,7 @@ export function VehicleDetails({
             </Link>
           </Button>
           <div className="grid grid-cols-2 gap-2">
-            {userDeviceRoutes
+            {routesForDevice(device)
               .filter((r) => r.name !== "Live Tracking")
               .map((r) => (
                 <Button key={r.name} asChild variant="outline" className="h-10 rounded-xl text-xs">

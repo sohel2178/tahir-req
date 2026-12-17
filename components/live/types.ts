@@ -58,6 +58,7 @@ export interface ApiDevice {
   is_inactive?: boolean;
   access?: "owner" | "shared";
   speed_limit?: number;
+  service_charge?: number;
   update_time?: string | null;
   geo?: DeviceGeo | null;
 }
